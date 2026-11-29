@@ -227,7 +227,7 @@ Related work should not be discussed in a disparaging manner. It is okay to disc
 
 The Final Project Report is due by **December 8, 2026**. The report is written in the style of an academic paper. It has many of the same sections as your proposal, but also describes your final model and an assessment of its performance. Since you will receive detailed writing feedback on your project proposal, you are expected to apply that feedback when writing your final report.
 
-Please submit a file called `github.txt` containing a link to the github repository. If your repository will be private, please email the instructors by **December 1, 2026** so that TAs and instructors can be added, even if you use tokens.
+Please submit a link to the github repository on Crowdmark. If your repository will be private, please email the instructors by **December 1, 2026** so that TAs and instructors can be added, even if you use tokens.
 
 ### Repository Content
 
