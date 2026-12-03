@@ -6,8 +6,8 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.19">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
 
   <title>CSC413 - Fall 2026, UTM – CSC413 Neural Networks and Deep Learning</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,16 +16,10 @@
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -34,7 +28,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2f366650f320edcfcf53d73c80250a32.css">
   <link rel="stylesheet" href="style.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -150,99 +144,8 @@
 </div>
 
 </section>
-<section id="announcements" class="slide level2">
-<h2>Announcements</h2>
-<ul>
-<li>Book a meeting to discuss your project with an instructor if you haven’t already!</li>
-</ul>
-<div class="fragment">
-<ul>
-<li>You should have an overfit version of the model already</li>
-</ul>
-</div>
-<div class="fragment">
-<ul>
-<li>This is your first step, and should let you know the time/memory requirements of your model</li>
-</ul>
-</div>
-</section>
-<section id="review-autoencoders" class="slide level2">
-<h2>Review: Autoencoders</h2>
-<p>A couple of weeks ago, we discussed the <strong>autoencoders</strong></p>
-<ul>
-<li>Encoder: maps <span class="math inline">\(x\)</span> to a low-dimensional embedding <span class="math inline">\(z\)</span></li>
-</ul>
-<div class="fragment">
-<ul>
-<li>Decoder: uses the low-dimensional embedding <span class="math inline">\(z\)</span> to reconstructs <span class="math inline">\(x\)</span></li>
-</ul>
-<div class="columns">
-<div class="column" style="width:40%;">
-<center>
-<img data-src="imgs/ae.png" height="300">
-</center>
-</div><div class="column" style="width:60%;">
-<p>Let’s see how much you remember!</p>
-</div></div>
-</div>
-</section>
-<section id="review-q1" class="slide level2">
-<h2>Review Q1</h2>
-<p>What was the objective that we used to train the autoencoder?</p>
-<!--
-write in:
-- minimize the reconstruction error (square loss):
-$$\sum_j (\hat{\bf x}_j - {\bf x}_j)^2$$
+<section class="slide level2">
 
-where $\hat{\bf x} = Decoder(Encoder({\bf x}))$
--->
-</section>
-<section id="review-q2" class="slide level2">
-<h2>Review Q2</h2>
-<p>If we train an autoencoder, what tasks can we accomplish with just the encoder portion of the autoencoder?</p>
-<!--
-write in
-- compute distances
-- possibly use for transfer learning
-- semi-supervised learning?
--->
-</section>
-<section id="review-q3" class="slide level2">
-<h2>Review Q3</h2>
-<p>If we train an autoencoder, what tasks can we accomplish with mainly the decoder portion of the autoencoder?</p>
-<!--
-write in
-- generate new data points that look like your training set!
--->
-</section>
-<section id="review-q4" class="slide level2">
-<h2>Review Q4</h2>
-<p>What are some limitations of the autoencoder?</p>
-</section>
-<section id="autoencoder-limitations" class="slide level2">
-<h2>Autoencoder Limitations</h2>
-<ul>
-<li>Images are blurry due to the use of MSE loss</li>
-</ul>
-<div class="fragment">
-<ul>
-<li>It’s not certain what good values of embeddings <span class="math inline">\(z\)</span> would be
-<ul>
-<li>Which part of the embedding space does the encoder maps data to?</li>
-<li>This uncertainty means that we can’t generate images without referring back to the encoder</li>
-</ul></li>
-</ul>
-</div>
-<div class="fragment">
-<ul>
-<li>It’s not clear what the dimension of the embedding <span class="math inline">\(z\)</span> should be</li>
-</ul>
-</div>
-</section>
-<section id="autoencoder-limitations-ii" class="slide level2">
-<h2>Autoencoder Limitations II</h2>
-<p>Could we resolve (but not all) some of the issues with autoencoder, if we use a more theoretically grounded approach?</p>
-<p>Is there a probabilistic version of the autoencoder model?</p>
 <!-- 01vae -->
 </section>
 <section>
@@ -252,7 +155,7 @@ write in
 </section>
 <section id="generative-model" class="slide level2">
 <h2>Generative Model</h2>
-<p>In CSC311, we learned about <strong>generative models</strong> that describe the distribution that the data comes from</p>
+<p>We learned about <strong>generative models</strong> that describe the distribution that the data comes from</p>
 <div class="fragment">
 <ul>
 <li>i.e.&nbsp;describe the distribution <span class="math inline">\({\bf x} \sim p({\bf x})\)</span>, where <span class="math inline">\({\bf x}\)</span> is a single data point</li>
@@ -292,17 +195,29 @@ write in
 </ul>
 </div>
 </section>
-<section id="intractability" class="slide level2">
-<h2>Intractability</h2>
-<p>Our data set is large, and so the following are <em>intractable</em></p>
+<section id="generation-and-inference" class="slide level2">
+<h2>Generation and Inference</h2>
+<center>
+<img data-src="imgs/vae_generation_inference.png" height="260">
+</center>
 <ul>
-<li>evidence <span class="math inline">\(p_{\theta^{*}}(\textbf{x})\)</span></li>
+<li><strong>Generation</strong> (solid arrows) is easy: sample <span class="math inline">\({\bf z}\)</span> from the prior, then decode it</li>
+<li><strong>Inference</strong> (dashed arrow) is the hard direction: given an image <span class="math inline">\({\bf x}\)</span>, which <span class="math inline">\({\bf z}\)</span> produced it? The true posterior <span class="math inline">\(p({\bf z} | {\bf x})\)</span> is intractable, so we will learn an approximation <span class="math inline">\(q_\phi({\bf z} | {\bf x})\)</span></li>
+</ul>
+</section>
+<section id="intractability" class="slide level2 small">
+<h2>Intractability</h2>
+<p>When <span class="math inline">\(p_{\theta}(\textbf{x} | \textbf{z})\)</span> is a neural network, the following are <em>intractable</em>:</p>
+<ul>
+<li>the evidence <span class="math inline">\(p_{\theta}(\textbf{x}) = \int p_{\theta}(\textbf{x} | \textbf{z})\, p_{\theta}(\textbf{z})\, d\textbf{z}\)</span>: the integral over all latent vectors has no closed form</li>
 </ul>
 <div class="fragment">
 <ul>
-<li>posterior distributions <span class="math inline">\(p_{\theta^{*}}(\textbf{z} | \textbf{x})\)</span></li>
+<li>the posterior <span class="math inline">\(p_{\theta}(\textbf{z} | \textbf{x}) = \dfrac{p_{\theta}(\textbf{x} | \textbf{z})\, p_{\theta}(\textbf{z})}{p_{\theta}(\textbf{x})}\)</span>: it needs the evidence in the denominator</li>
 </ul>
-<p>In other words, exactly computing the distribution of <span class="math inline">\(p(\textbf{x})\)</span> and <span class="math inline">\(p(\textbf{z} | \textbf{x})\)</span> using our dataset has high runtime complexity.</p>
+</div>
+<div class="fragment">
+<p>On top of this, our dataset is large, which rules out slow sampling-based methods that do expensive work for every single data point.</p>
 </div>
 </section>
 <section id="the-decoder-and-encoder" class="slide level2">
@@ -330,17 +245,23 @@ write in
 <p><strong>Decoder</strong>: An approximation of the true distribution <span class="math inline">\(p_{\theta^{*}}(\textbf{x}|\textbf{z})\)</span></p>
 <p><strong>Encoder</strong>: An approximation of the true distribution <span class="math inline">\(p_{\theta^{*}}(\textbf{z}|\textbf{x})\)</span></p>
 </section>
-<section id="computing-the-encoding-distribution-p_thetatextbfztextbfx" class="slide level2">
+<section id="computing-the-encoding-distribution-p_thetatextbfztextbfx" class="slide level2 small">
 <h2>Computing the encoding distribution <span class="math inline">\(p_{\theta^{*}}(\textbf{z}|\textbf{x})\)</span></h2>
 <p>Unfortunately, the true distribution <span class="math inline">\(p_{\theta^{*}}({\bf z}|{\bf x})\)</span> is complex (e.g.&nbsp;can be multi-modal).</p>
 <p>But can we approximate this distribution with a <strong>simpler distribution</strong>?</p>
-<p>Let’s restrict our estimate <span class="math inline">\(q_\phi({\bf z}|{\bf x}) = \mathcal{N}({\bf z}; \boldsymbol{\mu}, \boldsymbol{\Sigma})\)</span> to be a multivariate Gaussian distribution with <span class="math inline">\(\phi = (\boldsymbol{\mu}, \boldsymbol{\Sigma})\)</span></p>
+<p>Let’s restrict our estimate to a multivariate Gaussian distribution, <span class="math inline">\(q_\phi({\bf z}|{\bf x}) = \mathcal{N}({\bf z}; \boldsymbol{\mu}_\phi({\bf x}), \boldsymbol{\Sigma}_\phi({\bf x}))\)</span></p>
+<ul>
+<li><span class="math inline">\(\phi\)</span> are the weights of the encoder network</li>
+<li>The mean and covariance are <em>outputs</em> of the encoder, computed separately for each <span class="math inline">\({\bf x}\)</span></li>
+<li>One network serves every data point. This is called <strong>amortized inference</strong>.</li>
+</ul>
 </section>
-<section id="computing-the-encoding-distribution-p_thetatextbfztextbfx-ii" class="slide level2">
+<section id="computing-the-encoding-distribution-p_thetatextbfztextbfx-ii" class="slide level2 small">
 <h2>Computing the encoding distribution <span class="math inline">\(p_{\theta^{*}}(\textbf{z}|\textbf{x})\)</span> II</h2>
 <ul>
 <li>It suffices to estimate the mean <span class="math inline">\(\boldsymbol{\mu}\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span> of <span class="math inline">\(q_\phi({\bf z}|{\bf x})\)</span></li>
-<li>Let’s make it simpler and assume that the covariance matrix is diagonal, <span class="math inline">\(\boldsymbol{\Sigma}=\sigma^2 \textbf{I}_{d \times d}\)</span></li>
+<li>Let’s make it simpler and assume that the covariance matrix is diagonal, <span class="math inline">\(\boldsymbol{\Sigma}=\text{diag}(\sigma_1^2, \ldots, \sigma_k^2)\)</span>, where <span class="math inline">\(k\)</span> is the dimension of <span class="math inline">\({\bf z}\)</span></li>
+<li>The encoder then outputs <span class="math inline">\(2k\)</span> numbers: <span class="math inline">\(\mu_1, \ldots, \mu_k\)</span> and <span class="math inline">\(\sigma_1, \ldots, \sigma_k\)</span> (in practice, usually <span class="math inline">\(\log \sigma_j^2\)</span>, so that they can take any real value)</li>
 </ul>
 <p>(Note: we don’t have to make this assumption, but it will make computation easier later on)</p>
 </section>
@@ -352,7 +273,8 @@ write in
 </section>
 <section id="discrete-entropy" class="slide level2">
 <h2>(Discrete) Entropy</h2>
-<p><span class="math display">\[H[X] = \sum_x p(X = x) \log \left(\frac{1}{p(X = x)}\right) = \text{E}\left[\log \frac{1}{p(X)}\right]\]</span></p>
+<p><span class="math display">\[H[X] = \sum_x p(X = x) \log_2 \left(\frac{1}{p(X = x)}\right) = \text{E}\left[\log_2 \frac{1}{p(X)}\right]\]</span></p>
+<p>With <span class="math inline">\(\log_2\)</span> entropy is measured in bits; with the natural log it is measured in nats.</p>
 <p>Many ways to think about this quantity:</p>
 <ul>
 <li>The expected number of yes/no questions you would need to ask to correctly predict the next symbol sampled from distribution <span class="math inline">\(p(X)\)</span></li>
@@ -378,8 +300,8 @@ write in
 </center>
 </div><div class="column" style="width:70%;">
 <ul>
-<li>Entropy of a fair coin flip is <span class="math inline">\(0.5\log(2) + 0.5\log(2) = \log(2) = 1\)</span> bits</li>
-<li>Entropy of a fair dice is <span class="math inline">\(\log(6) = 2.58\)</span> bits</li>
+<li>Entropy of a fair coin flip is <span class="math inline">\(0.5\log_2(2) + 0.5\log_2(2) = \log_2(2) = 1\)</span> bit</li>
+<li>Entropy of a fair die is <span class="math inline">\(\log_2(6) = 2.58\)</span> bits</li>
 </ul>
 </div></div>
 <div class="fragment">
@@ -389,7 +311,7 @@ write in
 </div>
 <div class="fragment">
 <ul>
-<li>Entropy of characters from the English alphabet selected uniformly at random is <span class="math inline">\(\log(26) = 4.7\)</span> bits</li>
+<li>Entropy of characters from the English alphabet selected uniformly at random is <span class="math inline">\(\log_2(26) = 4.7\)</span> bits</li>
 </ul>
 </div>
 </section>
@@ -413,18 +335,19 @@ write in
 </ul>
 </div>
 </section>
-<section id="kl-divergence-example-computation-ii" class="slide level2">
+<section id="kl-divergence-example-computation-ii" class="slide level2 small">
 <h2>KL Divergence Example Computation II</h2>
 <p><span class="math display">\[\begin{align*}
 D_\text{KL}(q(z) ~||~ p(z)) &amp;= \sum_z q(z) \log \left(\frac{q(z)}{p(z)}\right) \\
 &amp;= q(0) \log \left(\frac{q(0)}{p(0)}\right) +  q(1) \log \left(\frac{q(1)}{p(1)}\right) \\
 &amp;= 0.5 \log \left(\frac{0.5}{0.3}\right) +  0.5 \log \left(\frac{0.5}{0.7}\right) \\
-&amp;= 0.872
+&amp;= 0.0872 \text{ nats}
 \end{align*}\]</span></p>
+<p>(Using the natural log, so the units are nats. With <span class="math inline">\(\log_2\)</span> this is <span class="math inline">\(0.126\)</span> bits.)</p>
 </section>
 <section id="kl-divergence-is-not-symmetric" class="slide level2">
 <h2>KL Divergence is not Symmetric!</h2>
-<p>Approximating a fair coin with an unfair coin.</p>
+<p>Same two coins, but swapping the arguments: <span class="math inline">\(D_\text{KL}(p ~||~ q)\)</span> instead of <span class="math inline">\(D_\text{KL}(q ~||~ p)\)</span>.</p>
 <ul>
 <li><span class="math inline">\(p(z = 1) = 0.7\)</span> and <span class="math inline">\(p(z = 0) = 0.3\)</span></li>
 </ul>
@@ -440,8 +363,8 @@ D_\text{KL}(q(z) ~||~ p(z)) &amp;= \sum_z q(z) \log \left(\frac{q(z)}{p(z)}\righ
 D_\text{KL}(p(z) ~||~ q(z)) &amp;= \sum_z p(z) \log \left(\frac{p(z)}{q(z)}\right) \\
 &amp;= p(0) \log \left(\frac{p(0)}{q(0)}\right) +  p(1) \log \left(\frac{p(1)}{q(1)}\right) \\
 &amp;= 0.3 \log \left(\frac{0.3}{0.5}\right) +  0.7 \log \left(\frac{0.7}{0.5}\right) \\
-&amp;= 0.823 \\
-&amp;\neq D_\text{KL}(q(z) ~||~ p(z))
+&amp;= 0.0823 \text{ nats} \\
+&amp;\neq D_\text{KL}(q(z) ~||~ p(z)) = 0.0872 \text{ nats}
 \end{align*}\]</span></p>
 </section>
 <section id="minimizing-kl-divergence" class="slide level2">
@@ -453,29 +376,31 @@ D_\text{KL}(p(z) ~||~ q(z)) &amp;= \sum_z p(z) \log \left(\frac{p(z)}{q(z)}\righ
 <section id="kl-divergence-properties" class="slide level2">
 <h2>KL Divergence Properties</h2>
 <p>The KL divergence is a measure of the difference between probability distributions.</p>
-<p>KL divergence is an asymmetric, nonnegative measure, not a norm. It doesn’t obey the triangle inequality.</p>
-<p>KL divergence is always positive. Hint: you can show this using the inequality <span class="math inline">\(\ln(x) \leq x - 1\)</span> for <span class="math inline">\(x &gt; 0\)</span>.</p>
+<p>KL divergence is asymmetric and does not obey the triangle inequality, so it is not a metric (distance).</p>
+<p>KL divergence is always non-negative, and it is zero if and only if <span class="math inline">\(q = p\)</span>. Hint: you can show this using the inequality <span class="math inline">\(\ln(x) \leq x - 1\)</span> for <span class="math inline">\(x &gt; 0\)</span>.</p>
 </section>
 <section id="kl-divergence-continuous-example" class="slide level2">
 <h2>KL Divergence: Continuous Example</h2>
-<p>Suppose we have two Gaussian distributions <span class="math inline">\(p(x) \sim N\left(\mu_1, \sigma_1^2\right)\)</span> and <span class="math inline">\(q(x) \sim N\left(\mu_2, \sigma_2^2\right)\)</span>.</p>
+<p>Suppose we have two Gaussian distributions <span class="math inline">\(p = \mathcal{N}\left(\mu_1, \sigma_1^2\right)\)</span> and <span class="math inline">\(q = \mathcal{N}\left(\mu_2, \sigma_2^2\right)\)</span> over a scalar <span class="math inline">\(z\)</span>.</p>
 <p>What is the KL divergence <span class="math inline">\(D_\text{KL}(p(z) ~||~ q(z))\)</span>?</p>
 <p>Recall:</p>
 <p><span class="math display">\[p\left(z; \mu_1, \sigma_1^2\right) = \frac{1}{\sqrt{2 \pi \sigma_1^2}} e^{-\frac{(z - \mu_1)^2}{2\sigma_1^2}}\]</span></p>
 <p><span class="math display">\[\log \left(p\left(z; \mu_1, \sigma_1^2\right)\right) = - \log \sqrt{2 \pi \sigma_1^2} - \frac{(z - \mu_1)^2}{2\sigma_1^2}\]</span></p>
 </section>
-<section id="kl-divergence-entropy-and-cross-entropy" class="slide level2">
+<section id="kl-divergence-entropy-and-cross-entropy" class="slide level2 smaller">
 <h2>KL Divergence: Entropy and Cross-Entropy</h2>
 <p>We can split the KL divergence into two terms, which we can compute separately:</p>
 <p><span class="math display">\[\begin{align*}
 D_\text{KL}(p(z) ~||~ q(z)) &amp;= \int p(z) \log \frac{p(z)}{q(z)} dz \\
     &amp;= \int p(z) (\log p(z) - \log q(z)) dz \\
     &amp;= \int p(z) \log p(z) dz - \int p(z) \log q(z) dz \\
-    &amp;= -\text{entropy} - \text{cross-entropy}
+    &amp;= -H(p) + H(p, q)
 \end{align*}\]</span></p>
+<p>where <span class="math inline">\(H(p) = -\int p \log p\)</span> is the entropy of <span class="math inline">\(p\)</span> and <span class="math inline">\(H(p, q) = -\int p \log q\)</span> is the cross-entropy. So KL = cross-entropy <span class="math inline">\(-\)</span> entropy.</p>
 </section>
-<section id="kl-divergence-continuous-example-entropy-computation" class="slide level2">
+<section id="kl-divergence-continuous-example-entropy-computation" class="slide level2 small">
 <h2>KL Divergence: Continuous Example, Entropy Computation</h2>
+<p>We first compute <span class="math inline">\(\int p \log p = -H(p)\)</span>:</p>
 <p><span class="math display">\[\begin{align*}
 \int p(z) \log\left(p(z)\right)\, dz \\
 &amp;\hspace{-24pt}= \int p(z) \left(-\log\left(\sqrt{2 \pi \sigma_1^2}\right) - \frac{(z - \mu_1)^2}{2\sigma_1^2}\right)\, dz \\
@@ -492,8 +417,9 @@ D_\text{KL}(p(z) ~||~ q(z)) &amp;= \int p(z) \log \frac{p(z)}{q(z)} dz \\
 \end{align*}\]</span></p>
 <p>Since <span class="math inline">\(\displaystyle \int p(z)\, dz = 1\)</span> and <span class="math inline">\(\displaystyle\int p(z) (z - \mu_1)^2\, dz = \sigma_1^2\)</span></p>
 </section>
-<section id="kl-divergence-continuous-example-cross-entropy-computation" class="slide level2">
+<section id="kl-divergence-continuous-example-cross-entropy-computation" class="slide level2 small">
 <h2>KL Divergence: Continuous Example, Cross-Entropy Computation</h2>
+<p>Next we compute <span class="math inline">\(\int p \log q = -H(p, q)\)</span>:</p>
 <p><span class="math display">\[\begin{align*}
 \int p(z) \log\left(q(z)\right)\, dz \\
 &amp;\hspace{-36pt}= \int p(z) \left(-\log\left(\sqrt{2 \pi \sigma_2^2}\right) - \frac{(z - \mu_2)^2}{2\sigma_2^2}\right)\, dz \\
@@ -504,6 +430,24 @@ D_\text{KL}(p(z) ~||~ q(z)) &amp;= \int p(z) \log \frac{p(z)}{q(z)} dz \\
 <section id="kl-divergence-continuous-example-cross-entropy-computation-ii" class="slide level2">
 <h2>KL Divergence: Continuous Example, Cross-Entropy Computation II</h2>
 <p><span class="math display">\[\ldots = - \frac{1}{2}\log (2 \pi \sigma_2^2) - \frac{\sigma_1^2 + (\mu_1-\mu_2)^2}{2\sigma_2^2}\]</span></p>
+<p>since <span class="math inline">\(\int p(z)(z - \mu_2)^2\, dz = \text{Var}_p(z) + (\text{E}_p[z] - \mu_2)^2 = \sigma_1^2 + (\mu_1 - \mu_2)^2\)</span>.</p>
+</section>
+<section id="kl-divergence-between-two-gaussians" class="slide level2 smaller">
+<h2>KL Divergence Between Two Gaussians</h2>
+<p>Putting the two pieces together, <span class="math inline">\(D_\text{KL}(p ~||~ q) = \int p \log p - \int p \log q\)</span>:</p>
+<p><span class="math display">\[D_\text{KL}\left(\mathcal{N}(\mu_1, \sigma_1^2) ~||~ \mathcal{N}(\mu_2, \sigma_2^2)\right) = \log \frac{\sigma_2}{\sigma_1} + \frac{\sigma_1^2 + (\mu_1 - \mu_2)^2}{2\sigma_2^2} - \frac{1}{2}\]</span></p>
+<center>
+<img data-src="imgs/kl_gaussians.png" height="300">
+</center>
+</section>
+<section id="kl-divergence-to-a-standard-normal" class="slide level2">
+<h2>KL Divergence to a Standard Normal</h2>
+<p>The case we will need for VAEs: <span class="math inline">\(q = \mathcal{N}(\mu, \sigma^2)\)</span> and <span class="math inline">\(p = \mathcal{N}(0, 1)\)</span>, i.e.&nbsp;<span class="math inline">\(\mu_2 = 0\)</span>, <span class="math inline">\(\sigma_2 = 1\)</span>:</p>
+<p><span class="math display">\[D_\text{KL}\left(\mathcal{N}(\mu, \sigma^2) ~||~ \mathcal{N}(0, 1)\right) = \frac{1}{2}\left(\mu^2 + \sigma^2 - 1 - \log \sigma^2\right)\]</span></p>
+<div class="fragment">
+<p>For a <span class="math inline">\(k\)</span>-dimensional Gaussian with diagonal covariance, the dimensions are independent, so the KL is a sum over dimensions:</p>
+<p><span class="math display">\[D_\text{KL}\left(\mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2)) ~||~ \mathcal{N}({\bf 0}, {\bf I})\right) = \frac{1}{2}\sum_{j=1}^{k}\left(\mu_j^2 + \sigma_j^2 - 1 - \log \sigma_j^2\right)\]</span></p>
+</div>
 </section>
 <section id="back-to-autoencoders-summary-so-far" class="slide level2">
 <h2>Back to Autoencoders: Summary so far</h2>
@@ -542,7 +486,7 @@ D_\text{KL}(p(z) ~||~ q(z)) &amp;= \int p(z) \log \frac{p(z)}{q(z)} dz \\
 <h2>VAE Objective</h2>
 <p>But how do we train a VAE?</p>
 <p>We want to maximize the likelihood of our data:</p>
-<p><span class="math display">\[\displaystyle \log(p(x)) = \log\left(\int p(x|z)p(x)\, dz\right)\]</span></p>
+<p><span class="math display">\[\displaystyle \log(p(x)) = \log\left(\int p(x|z)p(z)\, dz\right)\]</span></p>
 <p>And we want to make sure that the distributions <span class="math inline">\(q(z|x)\)</span> and <span class="math inline">\(p(z|x)\)</span> are close:</p>
 <ul>
 <li>We want to minimize <span class="math inline">\(D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x}))\)</span></li>
@@ -575,6 +519,17 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 <h2>VAE: Evidence Lower-Bound II</h2>
 <p>We’ll define the <strong>evidence lower-bound</strong>: <span class="math display">\[\text{ELBO}_q({\bf x}) = \text{E}_q(\log(p({\bf z},{\bf x})) - \log(q({\bf z}|{\bf x})))\]</span></p>
 <p>So we have <span class="math display">\[\log(p({\bf x})) - D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) = \text{ELBO}_q({\bf x})\]</span></p>
+<div class="fragment">
+<p>Since <span class="math inline">\(D_\text{KL} \geq 0\)</span>, we get <span class="math inline">\(\text{ELBO}_q({\bf x}) \leq \log p({\bf x})\)</span>: the ELBO is a <strong>lower bound</strong> on the log-evidence. The bound is tight (equality) when <span class="math inline">\(q({\bf z}|{\bf x}) = p({\bf z}|{\bf x})\)</span>.</p>
+</div>
+</section>
+<section id="the-elbo-gap" class="slide level2 smaller">
+<h2>The ELBO Gap</h2>
+<p><span class="math inline">\(\log p({\bf x}) = \text{ELBO}_q({\bf x}) + D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x}))\)</span>, and <span class="math inline">\(\log p({\bf x})\)</span> does not depend on <span class="math inline">\(q\)</span>. So maximizing the ELBO over <span class="math inline">\(q\)</span> is the same as minimizing the KL gap.</p>
+<center>
+<img data-src="imgs/elbo_gap.png" height="320">
+</center>
+<p>A 1-D toy model whose posterior can be computed on a grid. The better <span class="math inline">\(q\)</span> matches the posterior, the smaller the gap; even the best Gaussian leaves a gap here, because the posterior is bimodal.</p>
 </section>
 <section id="optimizing-the-elbo" class="slide level2">
 <h2>Optimizing the ELBO</h2>
@@ -603,30 +558,63 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 <p>We can <strong>estimate</strong> <span class="math inline">\(\mathcal{L}(\phi)\)</span> by sampling <span class="math inline">\(z_i \sim p(z)\)</span> and computing</p>
 <p><span class="math display">\[\mathcal{L}(\phi) = \text{E}_{z \sim p(z)}(f_\phi(z)) = \int_z p(z)f_\phi(z)\, dz \approx \frac{1}{N} \sum_{i=1}^N f_\phi(z_i)\]</span></p>
 </section>
-<section id="monte-carlo-gradient-estimation" class="slide level2">
+<section id="monte-carlo-gradient-estimation" class="slide level2 smaller">
 <h2>Monte Carlo Gradient Estimation</h2>
 <p>Likewise, if we want to estimate <span class="math inline">\(\nabla_\phi \mathcal{L}\)</span>, we can sample <span class="math inline">\(z_i \sim p(z)\)</span> and compute</p>
 <p><span class="math display">\[\begin{align*}
 \nabla_\phi \mathcal{L} &amp;= \nabla_\phi \text{E}_{z \sim p(z)}(f_\phi(z)) \\
                         &amp;= \nabla_\phi \int_z p(z)f_\phi(z)\, dz \\
                         &amp;\approx \nabla_\phi  \frac{1}{N} \sum_{i=1}^N f_\phi(z_i) \\
-                        &amp;= \frac{1}{N} \sum_{i=1}^N \nabla_\phi  f_\phi(z_i) \\
+                        &amp;= \frac{1}{N} \sum_{i=1}^N \nabla_\phi  f_\phi(z_i)
 \end{align*}\]</span></p>
+<div class="fragment">
+<p><strong>Key assumption:</strong> we could move <span class="math inline">\(\nabla_\phi\)</span> inside the integral because the sampling distribution <span class="math inline">\(p(z)\)</span> does <strong>not</strong> depend on <span class="math inline">\(\phi\)</span>.</p>
+</div>
 </section>
-<section id="the-reparamaterization-trick" class="slide level2">
-<h2>The Reparamaterization Trick</h2>
-<p><span class="math inline">\(\text{ELBO}_{\theta,\phi}(\textbf{x}) = \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{z}, \textbf{x})) - \log(q_{\phi}(\textbf{z}|\textbf{x})))\)</span></p>
-<p>Problem: typical Monte-Carlo gradient estimator with samples <span class="math inline">\(\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})\)</span> has very high variance.</p>
-<p>Reparameterization trick: instead of sampling <span class="math inline">\(\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})\)</span> express <span class="math inline">\(\textbf{z}=g_{\phi}(\epsilon, \textbf{x})\)</span> where <span class="math inline">\(g\)</span> is deterministic and only <span class="math inline">\(\epsilon\)</span> is stochastic.</p>
+<section id="problem-the-elbo-samples-from-q_phi" class="slide level2 smaller">
+<h2>Problem: the ELBO Samples from <span class="math inline">\(q_\phi\)</span></h2>
+<p><span class="math display">\[\text{ELBO}_{\theta,\phi}(\textbf{x}) = \text{E}_{\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})}\left(\log(p_{\theta}(\textbf{z}, \textbf{x})) - \log(q_{\phi}(\textbf{z}|\textbf{x}))\right)\]</span></p>
+<p>Now the distribution we sample from depends on <span class="math inline">\(\phi\)</span>, so <span class="math inline">\(\nabla_\phi \text{E}_{q_\phi}(f(\textbf{z})) \neq \text{E}_{q_\phi}(\nabla_\phi f(\textbf{z}))\)</span>: changing <span class="math inline">\(\phi\)</span> changes <em>which</em> <span class="math inline">\(\textbf{z}\)</span>’s we get.</p>
+<div class="fragment">
+<p>One fix is the <strong>score-function</strong> (REINFORCE) estimator, which uses <span class="math inline">\(\nabla_\phi q_\phi = q_\phi \nabla_\phi \log q_\phi\)</span>:</p>
+<p><span class="math display">\[\nabla_\phi \text{E}_{q_\phi}(f(\textbf{z})) = \text{E}_{q_\phi}\left(f(\textbf{z})\, \nabla_\phi \log q_\phi(\textbf{z}|\textbf{x})\right)\]</span></p>
+<p>It is unbiased, but its variance is typically very high: it only uses the value of <span class="math inline">\(f\)</span>, not its gradient.</p>
+</div>
 </section>
-<section id="the-reparamaterization-trick-ii" class="slide level2">
-<h2>The Reparamaterization Trick II</h2>
-<p>In practise, the reparameterization trick is what makes the VAE encoder deterministic. When running a VAE forward pass:</p>
+<section id="the-reparameterization-trick" class="slide level2">
+<h2>The Reparameterization Trick</h2>
+<p>Instead of sampling <span class="math inline">\(\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})\)</span> directly, express <span class="math inline">\(\textbf{z}=g_{\phi}(\epsilon, \textbf{x})\)</span>, where <span class="math inline">\(g_\phi\)</span> is deterministic and only <span class="math inline">\(\epsilon\)</span> is random, with a distribution that does not depend on <span class="math inline">\(\phi\)</span>.</p>
+<div class="fragment">
+<p>For our diagonal Gaussian:</p>
+<p><span class="math display">\[\textbf{z} = \boldsymbol{\mu}_\phi(\textbf{x}) + \boldsymbol{\sigma}_\phi(\textbf{x}) \odot \epsilon, \qquad \epsilon \sim \mathcal{N}({\bf 0}, {\bf I})\]</span></p>
+</div>
+<div class="fragment">
+<p>Now we are back in the easy case from the Monte Carlo slide:</p>
+<p><span class="math display">\[\nabla_\phi \text{E}_{q_\phi}(f(\textbf{z})) = \text{E}_{\epsilon \sim \mathcal{N}({\bf 0}, {\bf I})}\left(\nabla_\phi f(\boldsymbol{\mu}_\phi(\textbf{x}) + \boldsymbol{\sigma}_\phi(\textbf{x}) \odot \epsilon)\right)\]</span></p>
+</div>
+</section>
+<section id="lower-variance-gradients" class="slide level2 smaller">
+<h2>Lower-Variance Gradients</h2>
+<center>
+<img data-src="imgs/grad_variance.png" height="360">
+</center>
+<p>Single-sample estimates of <span class="math inline">\(\frac{d}{d\mu}\text{E}_{z \sim \mathcal{N}(\mu, \sigma^2)}(z^2)\)</span>, whose true value is <span class="math inline">\(2\mu\)</span>. Both estimators are unbiased, but the reparameterized one is far more concentrated.</p>
+</section>
+<section id="the-reparameterization-trick-ii" class="slide level2">
+<h2>The Reparameterization Trick II</h2>
+<p>The randomness is now an <em>input</em> <span class="math inline">\(\epsilon\)</span>, so we can backpropagate through <span class="math inline">\(\boldsymbol{\mu}\)</span> and <span class="math inline">\(\boldsymbol{\sigma}\)</span> to the encoder weights. The sample <span class="math inline">\(\textbf{z}\)</span> is still random. When running a VAE forward pass:</p>
 <ol type="1">
-<li>We get the means and standard deviations from the VAE</li>
-<li>We sample from <span class="math inline">\(\mathcal{N}({\bf 0}, {\bf I})\)</span></li>
-<li>We use the samples from step 2 to get a sample from <span class="math inline">\(q(z)\)</span> obtained from step 1</li>
+<li>We get the means and standard deviations from the encoder</li>
+<li>We sample <span class="math inline">\(\epsilon\)</span> from <span class="math inline">\(\mathcal{N}({\bf 0}, {\bf I})\)</span></li>
+<li>We compute the sample <span class="math inline">\(\textbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \epsilon\)</span> from <span class="math inline">\(q_\phi(\textbf{z}|\textbf{x})\)</span></li>
 </ol>
+</section>
+<section id="vae-forward-pass" class="slide level2">
+<h2>VAE Forward Pass</h2>
+<center>
+<img data-src="imgs/vae_forward_pass.png" height="360">
+</center>
+<p>Gradients of both loss terms flow back through <span class="math inline">\(\boldsymbol{\mu}\)</span> and <span class="math inline">\(\boldsymbol{\sigma}\)</span> to the encoder; nothing needs to flow into <span class="math inline">\(\epsilon\)</span>.</p>
 </section>
 <section id="vae-summary-so-far" class="slide level2">
 <h2>VAE: Summary so far</h2>
@@ -655,12 +643,12 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 <p>…or its derivative with respect to the neural network parameters?</p>
 <p>We need to do some more math to write this quantity in a form that is easier to estimate.</p>
 </section>
-<section id="vae-a-simpler-form" class="slide level2">
+<section id="vae-a-simpler-form" class="slide level2 small">
 <h2>VAE: a Simpler Form</h2>
 <p><span class="math display">\[\begin{aligned}
     \text{ELBO}_{\theta,\phi}(\textbf{x}) &amp;= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{z}, \textbf{x})) - \log(q_{\phi}(\textbf{z}|\textbf{x}))) \\
     &amp;= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z})) + \log(p_{\theta}(\textbf{z})) - \log(q_{\phi}(\textbf{z}|\textbf{x}))) \\
-    &amp;= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{z})) + \log(q_{\phi}(\textbf{z}|\textbf{x}))) \\
+    &amp;= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - \text{E}_{q_{\phi}}(\log(q_{\phi}(\textbf{z}|\textbf{x})) - \log(p_{\theta}(\textbf{z}))) \\
     &amp;= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - D_\text{KL}(q_{\phi}(\textbf{z}|\textbf{x}) ~||~ p_{\theta}(\textbf{z})) \\
     &amp;= \text{decoding quality} - \text{encoding regularization}
 \end{aligned}\]</span></p>
@@ -675,9 +663,19 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 </section>
 <section id="computing-decoding-quality-ii" class="slide level2">
 <h2>Computing Decoding Quality II</h2>
-<p>If we make the assumption that <span class="math inline">\(p_{\theta}(\textbf{x} | \textbf{z})\)</span> is a normal distribution centered around some pixel intensity, then optimizing <span class="math inline">\(p_{\theta}(\textbf{x} | \textbf{z})\)</span> is equivalent to optimizing the <em>square loss</em>!</p>
-<p>That is, <span class="math inline">\(p_{\theta}(\textbf{x} | \textbf{z})\)</span> tells us how intense a pixel could be, but that pixel could be a bit darker/lighter, following a normal distribution.</p>
-<p><strong>Bonus: A traditional autoencoder is optimizing this same quantity!</strong></p>
+<p>If we make the assumption that <span class="math inline">\(p_{\theta}(\textbf{x} | \textbf{z}) = \mathcal{N}(\textbf{x}; f_\theta(\textbf{z}), \sigma^2 \textbf{I})\)</span> is a normal distribution centered at the decoder output <span class="math inline">\(f_\theta(\textbf{z})\)</span> with a fixed variance <span class="math inline">\(\sigma^2\)</span>, then</p>
+<p><span class="math display">\[\log p_{\theta}(\textbf{x} | \textbf{z}) = -\frac{1}{2\sigma^2}\|\textbf{x} - f_\theta(\textbf{z})\|^2 + \text{const}\]</span></p>
+<p>so maximizing it is equivalent to minimizing the <em>square loss</em>!</p>
+<p>That is, <span class="math inline">\(p_{\theta}(\textbf{x} | \textbf{z})\)</span> tells us how intense a pixel could be, but that pixel could be a bit darker/lighter, following a normal distribution. The variance <span class="math inline">\(\sigma^2\)</span> sets how much the reconstruction term weighs against the KL term.</p>
+</section>
+<section id="computing-decoding-quality-iii" class="slide level2">
+<h2>Computing Decoding Quality III</h2>
+<p>For binary images such as binarized MNIST, a <strong>Bernoulli</strong> decoder is the usual choice: <span class="math inline">\(f_\theta(\textbf{z}) \in (0, 1)^D\)</span> gives the probability of each pixel being on, and</p>
+<p><span class="math display">\[\log p_{\theta}(\textbf{x} | \textbf{z}) = \sum_{i=1}^D x_i \log f_{\theta,i}(\textbf{z}) + (1 - x_i) \log (1 - f_{\theta,i}(\textbf{z}))\]</span></p>
+<p>which is the negative of the <em>binary cross-entropy</em> loss.</p>
+<div class="fragment">
+<p><strong>Bonus:</strong> a traditional autoencoder optimizes this same reconstruction term, but with a deterministic encoder (a single <span class="math inline">\(\textbf{z}\)</span> per <span class="math inline">\(\textbf{x}\)</span> instead of a distribution) and no KL term.</p>
+</div>
 </section>
 <section id="computing-encoding-quality" class="slide level2">
 <h2>Computing Encoding Quality</h2>
@@ -695,20 +693,38 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 </ul>
 </div>
 </section>
-<section id="computing-encoding-quality-ii" class="slide level2">
+<section id="computing-encoding-quality-ii" class="slide level2 small">
 <h2>Computing Encoding Quality II</h2>
-<p>Since <span class="math inline">\({\bf z}\)</span> is a <em>latent</em> variable, not actually observed in the real word, we can choose <span class="math inline">\(p_{\theta}(\textbf{z})\)</span></p>
+<p>Since <span class="math inline">\({\bf z}\)</span> is a <em>latent</em> variable, not actually observed in the real world, we can choose <span class="math inline">\(p_{\theta}(\textbf{z})\)</span></p>
 <ul>
-<li>we choose <span class="math inline">\(p_\theta (z) = \mathcal{N}({\bf 0}, {\bf I})\)</span></li>
+<li>we choose <span class="math inline">\(p_\theta (\textbf{z}) = \mathcal{N}({\bf 0}, {\bf I})\)</span></li>
 </ul>
-<p>…and we know how to compute the KL divergence of two Gaussian distributions!</p>
+<p>…and we know how to compute the KL divergence of two Gaussian distributions! With <span class="math inline">\(q_\phi(\textbf{z}|\textbf{x}) = \mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2))\)</span>:</p>
+<p><span class="math display">\[D_\text{KL}(q_{\phi}(\textbf{z}|\textbf{x})~||~p_{\theta}(\textbf{z})) = \frac{1}{2}\sum_{j=1}^{k}\left(\mu_j^2 + \sigma_j^2 - 1 - \log \sigma_j^2\right)\]</span></p>
+<p>No sampling is needed for this term: it is computed in closed form from the encoder outputs.</p>
 </section>
 <section id="interpretation" class="slide level2">
 <h2>Interpretation</h2>
 <p>The VAE objective</p>
 <p><span class="math display">\[\text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - D_\text{KL}(q_{\phi}(\textbf{z}|\textbf{x}) ~||~ p_{\theta}(\textbf{z}))\]</span></p>
-<p>has an extra regularization term that the traditional autoencoder does not.</p>
-<p>This extra regularization term pushes the values of <span class="math inline">\({\bf z}\)</span> to be closer to <span class="math inline">\(0\)</span>.</p>
+<p>has an extra regularization term that the traditional autoencoder does not. Each dimension contributes <span class="math inline">\(\frac{1}{2}(\mu_j^2 + \sigma_j^2 - 1 - \log \sigma_j^2)\)</span>, which pushes</p>
+<ul>
+<li>the means <span class="math inline">\(\mu_j\)</span> towards <span class="math inline">\(0\)</span>, and</li>
+<li>the standard deviations <span class="math inline">\(\sigma_j\)</span> towards <span class="math inline">\(1\)</span>, so the encoder cannot collapse <span class="math inline">\(q\)</span> to a point estimate (<span class="math inline">\(\sigma \to 0\)</span> costs <span class="math inline">\(-\log \sigma^2 \to \infty\)</span>)</li>
+</ul>
+</section>
+<section id="interpretation-ii" class="slide level2 smaller">
+<h2>Interpretation II</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<center>
+<img data-src="imgs/kl_prior_landscape.png" height="400">
+</center>
+</div><div class="column" style="width:45%;">
+<p>The KL term per latent dimension, as a function of the encoder outputs <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>. Its minimum is at the prior: <span class="math inline">\(\mu = 0\)</span>, <span class="math inline">\(\sigma = 1\)</span>.</p>
+<p>The reconstruction term pulls the other way: each <span class="math inline">\({\bf x}\)</span> needs a code distinctive enough to reconstruct it.</p>
+<p>The balance gives a smooth latent space that fills the prior, so samples <span class="math inline">\({\bf z} \sim \mathcal{N}({\bf 0}, {\bf I})\)</span> decode to realistic images.</p>
+</div></div>
 </section>
 <section id="mnist-results" class="slide level2">
 <h2>MNIST results</h2>
@@ -736,7 +752,14 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 </section>
 <section id="variational-inference" class="slide level2">
 <h2>Variational Inference</h2>
-<p>Variational inference is used in other areas… (TODO)</p>
+<p>The ELBO is not specific to VAEs. <strong>Variational inference</strong> (VI) is a general recipe for any latent-variable model whose posterior <span class="math inline">\(p(\textbf{z}|\textbf{x})\)</span> is intractable:</p>
+<ul>
+<li>pick a simple family of distributions <span class="math inline">\(q(\textbf{z})\)</span></li>
+<li>find the member of the family that maximizes the ELBO, i.e.&nbsp;minimizes <span class="math inline">\(D_\text{KL}(q(\textbf{z}) ~||~ p(\textbf{z}|\textbf{x}))\)</span></li>
+</ul>
+<div class="fragment">
+<p>Classical VI fits a separate <span class="math inline">\(q\)</span> for each dataset (or each data point). A VAE instead <strong>amortizes</strong> inference: one encoder network outputs <span class="math inline">\(q_\phi(\textbf{z}|\textbf{x})\)</span> for any <span class="math inline">\({\bf x}\)</span>, including new ones.</p>
+</div>
 </section>
 <section id="an-example-data-from-mixture-of-gaussians" class="slide level2">
 <h2>An example: Data from Mixture of Gaussians</h2>
@@ -767,7 +790,7 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 </center>
 </div><div class="column" style="width:60%;">
 <ul>
-<li>Each <span class="math inline">\(c_i\)</span> has K options, and we have <span class="math inline">\(n\)</span> data points, so <span class="math inline">\(O(K^n)\)</span> to evaluate <span class="math inline">\(\displaystyle p(x_{1:n}) = \int p(\boldsymbol{\mu}, c_{1:n}, x_{1:n})\, d\boldsymbol{\mu}dc_{1:n}\)</span></li>
+<li>Each <span class="math inline">\(c_i\)</span> has K options, and we have <span class="math inline">\(n\)</span> data points, so the sum below has <span class="math inline">\(K^n\)</span> terms: <span class="math inline">\(\displaystyle p(x_{1:n}) = \int \sum_{c_{1:n}} p(\boldsymbol{\mu}, c_{1:n}, x_{1:n})\, d\boldsymbol{\mu}\)</span></li>
 </ul>
 </div></div>
 </div>
@@ -775,16 +798,11 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 <section id="an-example-data-from-mixture-of-gaussians-iii" class="slide level2">
 <h2>An example: Data from Mixture of Gaussians III</h2>
 <ul>
-<li>Each <span class="math inline">\(c_i\)</span> has K options, and we have <span class="math inline">\(n\)</span> data points, so <span class="math inline">\(O(K^n)\)</span> to evaluate <span class="math inline">\(\displaystyle p(x_{1:n}) = \int p(\boldsymbol{\mu}, c_{1:n}, x_{1:n})\, d\boldsymbol{\mu}dc_{1:n}\)</span></li>
-</ul>
-<div class="fragment">
-<ul>
 <li>Takeaway message: can’t use direct estimation of the evidence <span class="math inline">\(p(x_{1:n})\)</span></li>
 </ul>
-</div>
 <div class="fragment">
 <ul>
-<li>In this particular example we can use EM, but in general it assumes that you know <span class="math inline">\(p(\textbf{z}|\textbf{x})\)</span></li>
+<li>In this particular example we could use EM, but EM’s E-step needs the posterior <span class="math inline">\(p(\textbf{z}|\textbf{x})\)</span> in closed form, which we do not have in general</li>
 </ul>
 </div>
 </section>
@@ -806,7 +824,7 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 <p><span class="math display">\[\log(p(\textbf{x})) = D_\text{KL}(q(\textbf{z}) ~||~ p(\textbf{z} | \textbf{x})) + \text{ELBO}_q(\textbf{x})\]</span></p>
 <p>Variational Inference <span class="math inline">\(\rightarrow\)</span> find <span class="math inline">\(q(\textbf{z})\)</span> that maximizes <span class="math inline">\(\text{ELBO}_q\)</span></p>
 </section>
-<section id="mean-field-approximation" class="slide level2">
+<section id="mean-field-approximation" class="slide level2 small">
 <h2>Mean-Field Approximation</h2>
 <ul>
 <li>Simplification for posterior approximator <span class="math inline">\(q(\textbf{z})\)</span>:</li>
@@ -828,18 +846,26 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 </div>
 <div class="fragment">
 <ul>
-<li>WHY? It makes the optimization easier (analytical gradients)</li>
+<li>WHY? It makes the optimization easier: for many models, each <span class="math inline">\(q_j\)</span> has a closed-form coordinate update</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>The VAE’s diagonal Gaussian <span class="math inline">\(q_\phi(\textbf{z}|\textbf{x}) = \prod_j \mathcal{N}(z_j; \mu_j, \sigma_j^2)\)</span> is itself a mean-field approximation</li>
 </ul>
 </div>
 </section>
-<section id="mean-field-approximation-ii" class="slide level2">
+<section id="mean-field-approximation-ii" class="slide level2 smaller">
 <h2>Mean-Field Approximation II</h2>
 <ul>
 <li>WHY NOT? It fails to model correlations among latent variables, and underestimates variance</li>
 </ul>
 <center>
-<img data-src="imgs/mf_variance.png">
+<img data-src="imgs/mf_variance.png" height="300">
 </center>
+<ul>
+<li>The variance underestimation is the “exclusive” behaviour of minimizing <span class="math inline">\(D_\text{KL}(q ~||~ p)\)</span> that we saw earlier: <span class="math inline">\(q\)</span> is penalized heavily wherever it puts mass that <span class="math inline">\(p\)</span> does not</li>
+</ul>
 </section>
 <section id="optimization-algorithms" class="slide level2">
 <h2>Optimization algorithms</h2>
@@ -855,7 +881,7 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 <section id="optimization-algorithms-ii" class="slide level2">
 <h2>Optimization algorithms II</h2>
 <ul>
-<li>Also susceptible to local minima</li>
+<li>Also susceptible to local optima (the ELBO is not concave), so the result depends on the initialization</li>
 </ul>
 <center>
 <img data-src="imgs/cavi.png" height="450">
@@ -875,9 +901,253 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
 <ul>
 <li>Evaluates ELBO on single data points, or minibatches</li>
 </ul>
-
-
 </div>
+</section></section>
+<section>
+<section id="summary" class="title-slide slide level1 center">
+<h1>Summary</h1>
+
+</section>
+<section id="summary-1" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>Latent-variable models make the evidence <span class="math inline">\(p(\textbf{x})\)</span> and the posterior <span class="math inline">\(p(\textbf{z}|\textbf{x})\)</span> intractable</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Variational inference approximates the posterior with a simple <span class="math inline">\(q\)</span> by maximizing the <strong>ELBO</strong>, a lower bound on <span class="math inline">\(\log p(\textbf{x})\)</span> whose gap is <span class="math inline">\(D_\text{KL}(q ~||~ p(\textbf{z}|\textbf{x}))\)</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Mean-field <span class="math inline">\(q\)</span>’s are easy to optimize but ignore correlations and underestimate variance</li>
+</ul>
+</div>
+</section>
+<section id="summary-ii" class="slide level2">
+<h2>Summary II</h2>
+<ul>
+<li>A <strong>VAE</strong> trains an encoder <span class="math inline">\(q_\phi(\textbf{z}|\textbf{x})\)</span> and a decoder <span class="math inline">\(p_\theta(\textbf{x}|\textbf{z})\)</span> jointly by maximizing</li>
+</ul>
+<p><span class="math display">\[\text{ELBO} = \underbrace{\text{E}_{q_\phi}(\log p_\theta(\textbf{x}|\textbf{z}))}_{\text{reconstruction}} - \underbrace{D_\text{KL}(q_\phi(\textbf{z}|\textbf{x}) ~||~ \mathcal{N}({\bf 0}, {\bf I}))}_{\text{closed form}}\]</span></p>
+<div class="fragment">
+<ul>
+<li>The <strong>reparameterization trick</strong> <span class="math inline">\(\textbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \epsilon\)</span> gives low-variance gradients through the sampling step</li>
+</ul>
+</div>
+</section></section>
+<section>
+<section id="diffusion-models" class="title-slide slide level1 center">
+<h1>Diffusion Models</h1>
+
+</section>
+<section id="diffusion-models-the-idea" class="slide level2 small">
+<h2>Diffusion Models: the Idea</h2>
+<ul>
+<li>Gradually destroy the data by adding a little Gaussian noise at each of <span class="math inline">\(T\)</span> steps, until only noise is left</li>
+<li>Learn a network that undoes <strong>one small step</strong> of noise at a time. To generate, start from pure noise and denoise <span class="math inline">\(T\)</span> times</li>
+</ul>
+<center>
+<img data-src="imgs/diffusion_forward_image.png" height="250">
+</center>
+<p><span style="font-size: 0.7em"><a href="https://arxiv.org/abs/1503.03585">Sohl-Dickstein et al., 2015</a>; Ho, Jain and Abbeel, 2020: <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models (DDPM)</a></span></p>
+</section>
+<section id="why-diffusion" class="slide level2 smaller">
+<h2>Why Diffusion?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<center>
+<img data-src="imgs/ddpm_samples.png">
+</center>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>State of the art for images, video and audio (Stable Diffusion, DALL-E, Imagen), and for robot policies (<a href="https://diffusion-policy.cs.columbia.edu/">diffusion policy</a>)</li>
+<li>Compared with GANs: no adversarial training, so training is stable with a simple MSE loss, and samples cover the data distribution well</li>
+<li>Compared with standard VAEs: much sharper samples</li>
+<li>The cost: sampling needs hundreds of network evaluations</li>
+</ul>
+</div></div>
+</section>
+<section id="the-forward-noising-process" class="slide level2 small">
+<h2>The Forward (Noising) Process</h2>
+<p>Start from a data point <span class="math inline">\(\textbf{x}_0\)</span>. At each step <span class="math inline">\(t = 1, \dots, T\)</span>, add a little noise:</p>
+<p><span class="math display">\[q(\textbf{x}_t | \textbf{x}_{t-1}) = \mathcal{N}\left(\sqrt{1-\beta_t}\,\textbf{x}_{t-1},\ \beta_t \textbf{I}\right)\]</span></p>
+<p>with a small, increasing noise schedule <span class="math inline">\(\beta_1 &lt; \dots &lt; \beta_T\)</span> (e.g.&nbsp;from <span class="math inline">\(10^{-4}\)</span> to <span class="math inline">\(0.02\)</span>, with <span class="math inline">\(T = 1000\)</span>). Shrinking by <span class="math inline">\(\sqrt{1-\beta_t}\)</span> keeps the variance from growing.</p>
+<center>
+<img data-src="imgs/diffusion_chain.png" height="240">
+</center>
+</section>
+<section id="jumping-to-any-step" class="slide level2 smaller">
+<h2>Jumping to Any Step</h2>
+<p>Let <span class="math inline">\(\alpha_t = 1 - \beta_t\)</span> and <span class="math inline">\(\bar\alpha_t = \prod_{s=1}^t \alpha_s\)</span>. Taking two steps at once, with independent <span class="math inline">\(\epsilon_{t-1}, \epsilon_{t-2} \sim \mathcal{N}(\textbf{0}, \textbf{I})\)</span>:</p>
+<p><span class="math display">\[\begin{aligned}
+\textbf{x}_t &amp;= \sqrt{\alpha_t}\,\textbf{x}_{t-1} + \sqrt{1-\alpha_t}\,\epsilon_{t-1} \\
+&amp;= \sqrt{\alpha_t \alpha_{t-1}}\,\textbf{x}_{t-2} + \underbrace{\sqrt{\alpha_t(1-\alpha_{t-1})}\,\epsilon_{t-2} + \sqrt{1-\alpha_t}\,\epsilon_{t-1}}_{\text{Gaussian with variance } 1 - \alpha_t\alpha_{t-1}}
+\end{aligned}\]</span></p>
+<div class="fragment">
+<p>Repeating this all the way down to <span class="math inline">\(\textbf{x}_0\)</span>:</p>
+<p><span class="math display">\[q(\textbf{x}_t|\textbf{x}_0) = \mathcal{N}\left(\sqrt{\bar\alpha_t}\,\textbf{x}_0,\ (1-\bar\alpha_t)\textbf{I}\right), \quad\text{i.e.}\quad \textbf{x}_t = \sqrt{\bar\alpha_t}\,\textbf{x}_0 + \sqrt{1-\bar\alpha_t}\,\epsilon\]</span></p>
+<p>This is the same reparameterization as in the VAE. Since <span class="math inline">\(\bar\alpha_T \approx 0\)</span>, <span class="math inline">\(\textbf{x}_T \approx \mathcal{N}(\textbf{0}, \textbf{I})\)</span> whatever <span class="math inline">\(\textbf{x}_0\)</span> was.</p>
+</div>
+</section>
+<section id="noise-schedules" class="slide level2 small">
+<h2>Noise Schedules</h2>
+<center>
+<img data-src="imgs/diffusion_schedules.png" height="360">
+</center>
+<p>The linear schedule (Ho et al.) destroys most of the signal by <span class="math inline">\(t \approx 500\)</span>. The cosine schedule (Nichol and Dhariwal, 2021) removes it more evenly, so fewer steps are spent on almost pure noise.</p>
+</section>
+<section id="the-reverse-denoising-process" class="slide level2 small">
+<h2>The Reverse (Denoising) Process</h2>
+<p>To generate, run the chain backwards, starting from <span class="math inline">\(p(\textbf{x}_T) = \mathcal{N}(\textbf{0}, \textbf{I})\)</span>:</p>
+<p><span class="math display">\[p_\theta(\textbf{x}_{t-1}|\textbf{x}_t) = \mathcal{N}\left(\boldsymbol{\mu}_\theta(\textbf{x}_t, t),\ \sigma_t^2 \textbf{I}\right), \qquad \sigma_t^2 = \beta_t\]</span></p>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\(\boldsymbol{\mu}_\theta\)</span> is a neural network. <span class="math inline">\(\sigma_t\)</span> is a fixed number, not a network output as in the VAE encoder</li>
+<li>The true reverse step <span class="math inline">\(q(\textbf{x}_{t-1}|\textbf{x}_t)\)</span> is intractable, since it depends on the whole data distribution. But when <span class="math inline">\(\beta_t\)</span> is small it is close to Gaussian, so a Gaussian <span class="math inline">\(p_\theta\)</span> can match it</li>
+<li>One network is shared across all steps; it takes <span class="math inline">\(t\)</span> as an extra input</li>
+</ul>
+</div>
+</section>
+<section id="diffusion-as-a-deep-vae" class="slide level2 small">
+<h2>Diffusion as a Deep VAE</h2>
+<p>A diffusion model is a latent-variable model with latents <span class="math inline">\(\textbf{x}_1, \dots, \textbf{x}_T\)</span>. Compared with the VAE:</p>
+<ul>
+<li>latent <span class="math inline">\(\textbf{z}\)</span> <span class="math inline">\(\rightarrow\)</span> <span class="math inline">\(\textbf{x}_{1:T}\)</span>, each the same size as the data <span class="math inline">\(\textbf{x}_0\)</span></li>
+<li>encoder <span class="math inline">\(q_\phi(\textbf{z}|\textbf{x})\)</span> <span class="math inline">\(\rightarrow\)</span> the fixed noising process <span class="math inline">\(q(\textbf{x}_{1:T}|\textbf{x}_0) = \prod_{t=1}^T q(\textbf{x}_t|\textbf{x}_{t-1})\)</span>, with no parameters</li>
+<li>prior and decoder <span class="math inline">\(p(\textbf{z})\,p_\theta(\textbf{x}|\textbf{z})\)</span> <span class="math inline">\(\rightarrow\)</span> the denoising chain <span class="math inline">\(p_\theta(\textbf{x}_{0:T}) = p(\textbf{x}_T)\prod_{t=1}^T p_\theta(\textbf{x}_{t-1}|\textbf{x}_t)\)</span></li>
+</ul>
+<div class="fragment">
+<p>So we train it like a VAE, by maximizing the ELBO:</p>
+<p><span class="math display">\[\log p_\theta(\textbf{x}_0) \geq \text{E}_{q}\left(\log p_\theta(\textbf{x}_{0:T}) - \log q(\textbf{x}_{1:T}|\textbf{x}_0)\right) = \text{ELBO}(\textbf{x}_0)\]</span></p>
+</div>
+</section>
+<section id="the-diffusion-elbo" class="slide level2 small">
+<h2>The Diffusion ELBO</h2>
+<p>Plugging in both chains:</p>
+<p><span class="math display">\[\text{ELBO} = \text{E}_q\left(\log p(\textbf{x}_T) + \sum_{t=1}^T \log \frac{p_\theta(\textbf{x}_{t-1}|\textbf{x}_t)}{q(\textbf{x}_t|\textbf{x}_{t-1})}\right)\]</span></p>
+<div class="fragment">
+<p>Key trick: the forward process is Markov, so also conditioning on <span class="math inline">\(\textbf{x}_0\)</span> changes nothing. Bayes’ rule then flips the direction (for <span class="math inline">\(t \geq 2\)</span>):</p>
+<p><span class="math display">\[q(\textbf{x}_t|\textbf{x}_{t-1}) = q(\textbf{x}_t|\textbf{x}_{t-1}, \textbf{x}_0) = \frac{q(\textbf{x}_{t-1}|\textbf{x}_t, \textbf{x}_0)\, q(\textbf{x}_t|\textbf{x}_0)}{q(\textbf{x}_{t-1}|\textbf{x}_0)}\]</span></p>
+</div>
+<div class="fragment">
+<p>In the sum over <span class="math inline">\(t\)</span>, the ratios <span class="math inline">\(\frac{q(\textbf{x}_t|\textbf{x}_0)}{q(\textbf{x}_{t-1}|\textbf{x}_0)}\)</span> telescope, leaving only <span class="math inline">\(\frac{q(\textbf{x}_T|\textbf{x}_0)}{q(\textbf{x}_1|\textbf{x}_0)}\)</span>.</p>
+</div>
+</section>
+<section id="the-diffusion-elbo-ii" class="slide level2 smaller">
+<h2>The Diffusion ELBO II</h2>
+<p>Collecting terms, <span class="math inline">\(-\text{ELBO} = L_T + \sum_{t=2}^T L_{t-1} + L_0\)</span>, with</p>
+<p><span class="math display">\[\begin{aligned}
+L_T &amp;= D_\text{KL}\left(q(\textbf{x}_T|\textbf{x}_0) ~||~ p(\textbf{x}_T)\right) &amp;&amp; \text{prior matching (a constant)} \\
+L_{t-1} &amp;= \text{E}_q\left(D_\text{KL}\left(q(\textbf{x}_{t-1}|\textbf{x}_t, \textbf{x}_0) ~||~ p_\theta(\textbf{x}_{t-1}|\textbf{x}_t)\right)\right) &amp;&amp; \text{denoising matching} \\
+L_0 &amp;= -\text{E}_q\left(\log p_\theta(\textbf{x}_0|\textbf{x}_1)\right) &amp;&amp; \text{reconstruction}
+\end{aligned}\]</span></p>
+<div class="fragment">
+<ul>
+<li>Compare with the VAE: reconstruction minus <span class="math inline">\(D_\text{KL}(q_\phi(\textbf{z}|\textbf{x}) ~||~ p(\textbf{z}))\)</span>. Here the KL is spread over <span class="math inline">\(T\)</span> small steps</li>
+<li>Each <span class="math inline">\(L_{t-1}\)</span> asks the learned reverse step to match the reverse step we <em>would</em> take if we knew <span class="math inline">\(\textbf{x}_0\)</span></li>
+</ul>
+</div>
+</section>
+<section id="a-tractable-posterior" class="slide level2 small">
+<h2>A Tractable Posterior</h2>
+<p>Unlike <span class="math inline">\(q(\textbf{x}_{t-1}|\textbf{x}_t)\)</span>, the reverse step <em>given</em> <span class="math inline">\(\textbf{x}_0\)</span> is a Gaussian we can write down. By Bayes’ rule and completing the square (DDPM, Eqs. 6-7):</p>
+<p><span class="math display">\[\begin{aligned}
+q(\textbf{x}_{t-1}|\textbf{x}_t, \textbf{x}_0) &amp;= \mathcal{N}\left(\tilde{\boldsymbol{\mu}}_t, \tilde\beta_t \textbf{I}\right) \\
+\tilde{\boldsymbol{\mu}}_t &amp;= \frac{\sqrt{\bar\alpha_{t-1}}\,\beta_t}{1-\bar\alpha_t}\textbf{x}_0 + \frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}\textbf{x}_t, \qquad
+\tilde\beta_t = \frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t
+\end{aligned}\]</span></p>
+<div class="fragment">
+<p>Both distributions in <span class="math inline">\(L_{t-1}\)</span> are Gaussian, so the KL has the closed form from earlier. With fixed variances it is just a squared distance between the means:</p>
+<p><span class="math display">\[L_{t-1} = \text{E}_q\left(\frac{1}{2\sigma_t^2}\left\|\tilde{\boldsymbol{\mu}}_t(\textbf{x}_t, \textbf{x}_0) - \boldsymbol{\mu}_\theta(\textbf{x}_t, t)\right\|^2\right) + \text{const}\]</span></p>
+</div>
+</section>
+<section id="predicting-the-noise" class="slide level2 smaller">
+<h2>Predicting the Noise</h2>
+<p>Substitute <span class="math inline">\(\textbf{x}_0 = \frac{1}{\sqrt{\bar\alpha_t}}\left(\textbf{x}_t - \sqrt{1-\bar\alpha_t}\,\epsilon\right)\)</span> into <span class="math inline">\(\tilde{\boldsymbol{\mu}}_t\)</span>:</p>
+<p><span class="math display">\[\tilde{\boldsymbol{\mu}}_t = \frac{1}{\sqrt{\alpha_t}}\left(\textbf{x}_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\epsilon\right)\]</span></p>
+<div class="fragment">
+<p><span class="math inline">\(\textbf{x}_t\)</span> is an input, so the only unknown is the noise <span class="math inline">\(\epsilon\)</span>. Give <span class="math inline">\(\boldsymbol{\mu}_\theta\)</span> the same form, with a network <span class="math inline">\(\epsilon_\theta(\textbf{x}_t, t)\)</span> in place of <span class="math inline">\(\epsilon\)</span>. This turns <span class="math inline">\(L_{t-1}\)</span> into a weighted MSE on the noise:</p>
+<p><span class="math display">\[L_{t-1} = \text{E}\left(\frac{\beta_t^2}{2\sigma_t^2\alpha_t(1-\bar\alpha_t)}\left\|\epsilon - \epsilon_\theta(\textbf{x}_t, t)\right\|^2\right) + \text{const}\]</span></p>
+</div>
+<div class="fragment">
+<p>Ho et al.&nbsp;drop the weight, which gives better samples in practice:</p>
+<p><span class="math display">\[L_\text{simple} = \text{E}_{t, \textbf{x}_0, \epsilon}\left(\left\|\epsilon - \epsilon_\theta\left(\sqrt{\bar\alpha_t}\,\textbf{x}_0 + \sqrt{1-\bar\alpha_t}\,\epsilon,\ t\right)\right\|^2\right)\]</span></p>
+</div>
+</section>
+<section id="training-and-sampling" class="slide level2 small">
+<h2>Training and Sampling</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p><strong>Training</strong> (repeat until converged)</p>
+<ol type="1">
+<li>Pick a training example <span class="math inline">\(\textbf{x}_0\)</span></li>
+<li><span class="math inline">\(t \sim \text{Uniform}\{1, \dots, T\}\)</span></li>
+<li><span class="math inline">\(\epsilon \sim \mathcal{N}(\textbf{0}, \textbf{I})\)</span></li>
+<li><span class="math inline">\(\textbf{x}_t = \sqrt{\bar\alpha_t}\,\textbf{x}_0 + \sqrt{1-\bar\alpha_t}\,\epsilon\)</span></li>
+<li>Take a gradient step on <span class="math inline">\(\left\|\epsilon - \epsilon_\theta(\textbf{x}_t, t)\right\|^2\)</span></li>
+</ol>
+</div><div class="column" style="width:58%;">
+<p><strong>Sampling</strong></p>
+<ol type="1">
+<li><span class="math inline">\(\textbf{x}_T \sim \mathcal{N}(\textbf{0}, \textbf{I})\)</span></li>
+<li>For <span class="math inline">\(t = T, \dots, 1\)</span>:
+<ul>
+<li><span class="math inline">\(\epsilon' \sim \mathcal{N}(\textbf{0}, \textbf{I})\)</span> if <span class="math inline">\(t &gt; 1\)</span>, else <span class="math inline">\(\epsilon' = \textbf{0}\)</span></li>
+<li><span class="math inline">\(\textbf{x}_{t-1} = \frac{1}{\sqrt{\alpha_t}}\left(\textbf{x}_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(\textbf{x}_t, t)\right) + \sigma_t \epsilon'\)</span></li>
+</ul></li>
+<li>Return <span class="math inline">\(\textbf{x}_0\)</span></li>
+</ol>
+</div></div>
+<p>Training uses one random step per example and never runs the whole chain. Sampling needs all <span class="math inline">\(T\)</span> network evaluations.</p>
+</section>
+<section id="watching-the-reverse-process" class="slide level2 smaller">
+<h2>Watching the Reverse Process</h2>
+<center>
+<img data-src="imgs/diffusion_reverse_1d.png" height="320">
+</center>
+<ul>
+<li>DDPM sampling on 1-D data from a mixture of two Gaussians, using the exact optimal <span class="math inline">\(\epsilon^*(\textbf{x}_t, t) = \text{E}(\epsilon | \textbf{x}_t)\)</span>, which is what <span class="math inline">\(\epsilon_\theta\)</span> is trained to approximate. Early steps choose a mode; late steps refine within it</li>
+<li>Caveat: for a <em>finite</em> training set, the exact optimum would only reproduce the training points (memorization). Real networks generalize because they cannot fit <span class="math inline">\(\epsilon^*\)</span> perfectly</li>
+</ul>
+</section>
+<section id="denoising-following-the-score-optional" class="slide level2 smaller">
+<h2>Denoising = Following the Score (optional)</h2>
+<p>The minimizer of the noise MSE is <span class="math inline">\(\epsilon^*(\textbf{x}_t, t) = \text{E}(\epsilon|\textbf{x}_t) = -\sqrt{1-\bar\alpha_t}\, \nabla_{\textbf{x}} \log q(\textbf{x}_t)\)</span>, a rescaled <strong>score</strong> (the gradient of the log-density).</p>
+<center>
+<img data-src="imgs/diffusion_score_field.png" height="270">
+</center>
+<p>So each sampling step moves <span class="math inline">\(\textbf{x}_t\)</span> uphill on the log-density of the noised data, plus a little noise, like Langevin dynamics. This links diffusion models to score matching (Song and Ermon, 2019; Song et al., 2021).</p>
+</section>
+<section id="classifier-free-guidance-optional" class="slide level2 smaller">
+<h2>Classifier-Free Guidance (optional)</h2>
+<p>Train <span class="math inline">\(\epsilon_\theta(\textbf{x}_t, t, c)\)</span> with a condition <span class="math inline">\(c\)</span> (a class or a text prompt), randomly replacing <span class="math inline">\(c\)</span> by “no condition” <span class="math inline">\(\varnothing\)</span> during training. At sampling time, extrapolate away from the unconditional prediction:</p>
+<p><span class="math display">\[\tilde\epsilon = (1 + w)\,\epsilon_\theta(\textbf{x}_t, t, c) - w\,\epsilon_\theta(\textbf{x}_t, t, \varnothing)\]</span></p>
+<center>
+<img data-src="imgs/diffusion_guidance.png" height="210">
+</center>
+<p>Larger <span class="math inline">\(w\)</span> gives samples that are more typical of their class but less diverse (Ho and Salimans, 2022); the figure uses the exact <span class="math inline">\(\epsilon^*\)</span> for three Gaussian classes. Libraries such as Stable Diffusion write this as <span class="math inline">\(\epsilon_\varnothing + s(\epsilon_c - \epsilon_\varnothing)\)</span> with <span class="math inline">\(s = 1 + w\)</span>, typically <span class="math inline">\(s \approx 7.5\)</span>.</p>
+</section>
+<section id="diffusion-in-practice-optional" class="slide level2 smaller">
+<h2>Diffusion in Practice (optional)</h2>
+<ul>
+<li><strong>Network:</strong> usually a U-Net: a CNN encoder that downsamples, a decoder that upsamples with transposed convolutions (week 11), and skip connections between matching resolutions. Its output has the same shape as its input, as <span class="math inline">\(\epsilon_\theta\)</span> needs</li>
+<li><strong>Time and text:</strong> <span class="math inline">\(t\)</span> enters through a sinusoidal embedding, like the Transformer positional encoding (week 10); text prompts enter through cross-attention</li>
+<li><strong>Faster sampling:</strong> DDIM (Song, Meng and Ermon, 2021) reuses the same trained network with a deterministic sampler that needs 20-50 steps instead of 1000</li>
+<li><strong>Latent diffusion</strong> (Stable Diffusion; Rombach et al., 2022): first train an autoencoder, then run the diffusion in its small latent space instead of on pixels</li>
+</ul>
+</section>
+<section id="diffusion-summary" class="slide level2 small">
+<h2>Diffusion Summary</h2>
+<ul>
+<li>The forward process adds Gaussian noise over <span class="math inline">\(T\)</span> steps. <span class="math inline">\(q(\textbf{x}_t|\textbf{x}_0)\)</span> has a closed form, so any step can be sampled directly</li>
+<li>A diffusion model is a deep VAE with a fixed encoder. Its ELBO splits into per-step KL divergences between Gaussians</li>
+<li>Writing the reverse mean in terms of the noise turns training into a simple regression on <span class="math inline">\(\left\|\epsilon - \epsilon_\theta(\textbf{x}_t, t)\right\|^2\)</span></li>
+<li>Sampling runs <span class="math inline">\(T\)</span> denoising steps from pure noise. The optimal denoiser follows the score of the noised data</li>
+</ul>
+<p>Further reading: <a href="https://arxiv.org/abs/2006.11239">Ho et al., 2020 (DDPM)</a>, <a href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/">Lilian Weng’s blog post</a>, <a href="https://arxiv.org/abs/2011.13456">Song et al., 2021 (score-based SDEs)</a></p>
+
+
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -1265,173 +1535,190 @@ D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) &amp;= \int q({\bf z}|
     }
     </style>
     <script id="quarto-html-after-body" type="application/javascript">
-      window.document.addEventListener("DOMContentLoaded", function (event) {
-        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-        tabsets.forEach(function(tabset) {
-          const tabby = new Tabby('#' + tabset.id);
-        });
-        const isCodeAnnotation = (el) => {
-          for (const clz of el.classList) {
-            if (clz.startsWith('code-annotation-')) {                     
-              return true;
-            }
-          }
-          return false;
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
         }
-        const onCopySuccess = function(e) {
-          // button target
-          const button = e.trigger;
-          // don't keep focus
-          button.blur();
-          // flash "checked"
-          button.classList.add('code-copy-button-checked');
-          var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
-          let tooltip;
-          if (window.bootstrap) {
-            button.setAttribute("data-bs-toggle", "tooltip");
-            button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
-            tooltip = new bootstrap.Tooltip(button, 
-              { trigger: "manual", 
-                customClass: "code-copy-button-tooltip",
-                offset: [0, -8]});
-            tooltip.show();    
-          }
-          setTimeout(function() {
-            if (tooltip) {
-              tooltip.hide();
-              button.removeAttribute("data-bs-title");
-              button.removeAttribute("data-bs-toggle");
-              button.removeAttribute("data-bs-placement");
-            }
-            button.setAttribute("title", currentTitle);
-            button.classList.remove('code-copy-button-checked');
-          }, 1000);
-          // clear code selection
-          e.clearSelection();
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
         }
-        const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-        }
-        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-          text: getTextToCopy
-        });
-        clipboard.on('success', onCopySuccess);
-        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-            text: getTextToCopy,
-            container: window.document.getElementById('quarto-embedded-source-code-modal')
-          });
-          clipboardModal.on('success', onCopySuccess);
-        }
-          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-          var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp("https:\/\/utm-csc413\.github\.io\/2026F-website\/");
-          var isInternal = (href) => {
-              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-          }
-          // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-          for (var i=0; i<links.length; i++) {
-            const link = links[i];
-            if (!isInternal(link.href)) {
-              // undo the damage that might have been done by quarto-nav.js in the case of
-              // links that we want to consider external
-              if (link.dataset.originalHref !== undefined) {
-                link.href = link.dataset.originalHref;
-              }
-            }
-          }
-        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-          const config = {
-            allowHTML: true,
-            maxWidth: 500,
-            delay: 100,
-            arrow: false,
-            appendTo: function(el) {
-                return el.closest('section.slide') || el.parentElement;
-            },
-            interactive: true,
-            interactiveBorder: 10,
-            theme: 'light-border',
-            placement: 'bottom-start',
-          };
-          if (contentFn) {
-            config.content = contentFn;
-          }
-          if (onTriggerFn) {
-            config.onTrigger = onTriggerFn;
-          }
-          if (onUntriggerFn) {
-            config.onUntrigger = onUntriggerFn;
-          }
-            config['offset'] = [0,0];
-            config['maxWidth'] = 700;
-          window.tippy(el, config); 
-        }
-        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-        for (var i=0; i<noterefs.length; i++) {
-          const ref = noterefs[i];
-          tippyHover(ref, function() {
-            // use id or data attribute instead here
-            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-            try { href = new URL(href).hash; } catch {}
-            const id = href.replace(/^#\/?/, "");
-            const note = window.document.getElementById(id);
-            if (note) {
-              return note.innerHTML;
-            } else {
-              return "";
-            }
-          });
-        }
-        const findCites = (el) => {
-          const parentEl = el.parentElement;
-          if (parentEl) {
-            const cites = parentEl.dataset.cites;
-            if (cites) {
-              return {
-                el,
-                cites: cites.split(' ')
-              };
-            } else {
-              return findCites(el.parentElement)
-            }
-          } else {
-            return undefined;
-          }
-        };
-        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-        for (var i=0; i<bibliorefs.length; i++) {
-          const ref = bibliorefs[i];
-          const citeInfo = findCites(ref);
-          if (citeInfo) {
-            tippyHover(citeInfo.el, function() {
-              var popup = window.document.createElement('div');
-              citeInfo.cites.forEach(function(cite) {
-                var citeDiv = window.document.createElement('div');
-                citeDiv.classList.add('hanging-indent');
-                citeDiv.classList.add('csl-entry');
-                var biblioDiv = window.document.getElementById('ref-' + cite);
-                if (biblioDiv) {
-                  citeDiv.innerHTML = biblioDiv.innerHTML;
-                }
-                popup.appendChild(citeDiv);
-              });
-              return popup.innerHTML;
-            });
-          }
-        }
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
       });
-      </script>
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp("https:\/\/utm-csc413\.github\.io\/2026F-website\/");
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
     
 
 </body></html>
