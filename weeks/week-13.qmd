@@ -1,10 +1,10 @@
 ---
 title: "Week 13"
-subtitle: "Use of Deep Learning in the Research of Profs Shkurti and Gilitschenski"
+subtitle: "Variational Autoencoders, Variational Inference and Diffusion Models"
 editor: visual
 ---
 
-[Slides](/lecs/w11/lec11.html) & [Recordings](https://q.utoronto.ca/courses/443734)
+[Slides](/lecs/w12/lec12.html) & [Recordings](https://q.utoronto.ca/courses/443734)
 
 [Optional exercises with solutions](/optional_exercises/w12/exercises_w12.html "Optional Exercises"){aria-label="Week 12 optional exercises"}
 

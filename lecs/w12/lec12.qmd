@@ -14,115 +14,13 @@ format:
             url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"
 ---
 
-## Announcements
-
--   Book a meeting to discuss your project with an instructor if you haven't already!
-
-. . .
-
--   You should have an overfit version of the model already
-
-. . .
-
--   This is your first step, and should let you know the time/memory requirements of your model
-
-## Review: Autoencoders
-
-A couple of weeks ago, we discussed the **autoencoders**
-
--   Encoder: maps $x$ to a low-dimensional embedding $z$
-
-. . .
-
--   Decoder: uses the low-dimensional embedding $z$ to reconstructs $x$
-
-::::: columns
-::: {.column width="40%"}
-<center>![](imgs/ae.png){height="300"}</center>
-:::
-
-::: {.column width="60%"}
-Let's see how much you remember!
-:::
-:::::
-
-## Review Q1
-
-What was the objective that we used to train the autoencoder?
-
-\vspace{1in}
-
-```{=html}
-<!--
-write in:
-- minimize the reconstruction error (square loss):
-$$\sum_j (\hat{\bf x}_j - {\bf x}_j)^2$$
-
-where $\hat{\bf x} = Decoder(Encoder({\bf x}))$
--->
-```
-
-## Review Q2
-
-If we train an autoencoder, what tasks can we accomplish with just the encoder portion of the autoencoder?
-
-\vspace{1in}
-
-```{=html}
-<!--
-write in
-- compute distances
-- possibly use for transfer learning
-- semi-supervised learning?
--->
-```
-
-## Review Q3
-
-If we train an autoencoder, what tasks can we accomplish with mainly the decoder portion of the autoencoder?
-
-\vspace{1in}
-
-```{=html}
-<!--
-write in
-- generate new data points that look like your training set!
--->
-```
-
-## Review Q4
-
-What are some limitations of the autoencoder?
-
-\vspace{1in}
-
-## Autoencoder Limitations
-
--   Images are blurry due to the use of MSE loss
-
-. . .
-
--   It's not certain what good values of embeddings $z$ would be
-    -   Which part of the embedding space does the encoder maps data to?
-    -   This uncertainty means that we can't generate images without referring back to the encoder
-
-. . .
-
--   It's not clear what the dimension of the embedding $z$ should be
-
-## Autoencoder Limitations II
-
-Could we resolve (but not all) some of the issues with autoencoder, if we use a more theoretically grounded approach?
-
-Is there a probabilistic version of the autoencoder model?
-
 <!-- 01vae -->
 
 # Variational Autoencoders
 
 ## Generative Model
 
-In CSC311, we learned about **generative models** that describe the distribution that the data comes from
+We learned about **generative models** that describe the distribution that the data comes from
 
 . . .
 
@@ -158,17 +56,26 @@ Where ${\bf z}$ is a low-dimensional vector (latent embedding)
 
 -   To generate an image, we first sample from the prior distribution $p_{\theta^{*}}(\textbf{z})$ to decide on these digit features, and use $p_{\theta^{*}}(\textbf{x} | \textbf{z})$ to generate an image given those features
 
-## Intractability
+## Generation and Inference
 
-Our data set is large, and so the following are *intractable*
+<center>![](imgs/vae_generation_inference.png){height="260"}</center>
 
--   evidence $p_{\theta^{*}}(\textbf{x})$
+-   **Generation** (solid arrows) is easy: sample ${\bf z}$ from the prior, then decode it
+-   **Inference** (dashed arrow) is the hard direction: given an image ${\bf x}$, which ${\bf z}$ produced it? The true posterior $p({\bf z} | {\bf x})$ is intractable, so we will learn an approximation $q_\phi({\bf z} | {\bf x})$
+
+## Intractability {.small}
+
+When $p_{\theta}(\textbf{x} | \textbf{z})$ is a neural network, the following are *intractable*:
+
+-   the evidence $p_{\theta}(\textbf{x}) = \int p_{\theta}(\textbf{x} | \textbf{z})\, p_{\theta}(\textbf{z})\, d\textbf{z}$: the integral over all latent vectors has no closed form
 
 . . .
 
--   posterior distributions $p_{\theta^{*}}(\textbf{z} | \textbf{x})$
+-   the posterior $p_{\theta}(\textbf{z} | \textbf{x}) = \dfrac{p_{\theta}(\textbf{x} | \textbf{z})\, p_{\theta}(\textbf{z})}{p_{\theta}(\textbf{x})}$: it needs the evidence in the denominator
 
-In other words, exactly computing the distribution of $p(\textbf{x})$ and $p(\textbf{z} | \textbf{x})$ using our dataset has high runtime complexity.
+. . .
+
+On top of this, our dataset is large, which rules out slow sampling-based methods that do expensive work for every single data point.
 
 ## The Decoder and Encoder
 
@@ -198,18 +105,23 @@ Alternative:
 
 **Encoder**: An approximation of the true distribution $p_{\theta^{*}}(\textbf{z}|\textbf{x})$
 
-## Computing the encoding distribution $p_{\theta^{*}}(\textbf{z}|\textbf{x})$
+## Computing the encoding distribution $p_{\theta^{*}}(\textbf{z}|\textbf{x})$ {.small}
 
 Unfortunately, the true distribution $p_{\theta^{*}}({\bf z}|{\bf x})$ is complex (e.g. can be multi-modal).
 
 But can we approximate this distribution with a **simpler distribution**?
 
-Let's restrict our estimate $q_\phi({\bf z}|{\bf x}) = \mathcal{N}({\bf z}; \boldsymbol{\mu}, \boldsymbol{\Sigma})$ to be a multivariate Gaussian distribution with $\phi = (\boldsymbol{\mu}, \boldsymbol{\Sigma})$
+Let's restrict our estimate to a multivariate Gaussian distribution, $q_\phi({\bf z}|{\bf x}) = \mathcal{N}({\bf z}; \boldsymbol{\mu}_\phi({\bf x}), \boldsymbol{\Sigma}_\phi({\bf x}))$
 
-## Computing the encoding distribution $p_{\theta^{*}}(\textbf{z}|\textbf{x})$ II
+-   $\phi$ are the weights of the encoder network
+-   The mean and covariance are *outputs* of the encoder, computed separately for each ${\bf x}$
+-   One network serves every data point. This is called **amortized inference**.
+
+## Computing the encoding distribution $p_{\theta^{*}}(\textbf{z}|\textbf{x})$ II {.small}
 
 -   It suffices to estimate the mean $\boldsymbol{\mu}$ and covariance matrix $\boldsymbol{\Sigma}$ of $q_\phi({\bf z}|{\bf x})$
--   Let's make it simpler and assume that the covariance matrix is diagonal, $\boldsymbol{\Sigma}=\sigma^2 \textbf{I}_{d \times d}$
+-   Let's make it simpler and assume that the covariance matrix is diagonal, $\boldsymbol{\Sigma}=\text{diag}(\sigma_1^2, \ldots, \sigma_k^2)$, where $k$ is the dimension of ${\bf z}$
+-   The encoder then outputs $2k$ numbers: $\mu_1, \ldots, \mu_k$ and $\sigma_1, \ldots, \sigma_k$ (in practice, usually $\log \sigma_j^2$, so that they can take any real value)
 
 (Note: we don't have to make this assumption, but it will make computation easier later on)
 
@@ -223,7 +135,9 @@ We want our estimate distribution to be close to the true distribution. How do w
 
 ## (Discrete) Entropy
 
-$$H[X] = \sum_x p(X = x) \log \left(\frac{1}{p(X = x)}\right) = \text{E}\left[\log \frac{1}{p(X)}\right]$$
+$$H[X] = \sum_x p(X = x) \log_2 \left(\frac{1}{p(X = x)}\right) = \text{E}\left[\log_2 \frac{1}{p(X)}\right]$$
+
+With $\log_2$ entropy is measured in bits; with the natural log it is measured in nats.
 
 Many ways to think about this quantity:
 
@@ -245,8 +159,8 @@ Many ways to think about this quantity:
 :::
 
 ::: {.column width="70%"}
--   Entropy of a fair coin flip is $0.5\log(2) + 0.5\log(2) = \log(2) = 1$ bits
--   Entropy of a fair dice is $\log(6) = 2.58$ bits
+-   Entropy of a fair coin flip is $0.5\log_2(2) + 0.5\log_2(2) = \log_2(2) = 1$ bit
+-   Entropy of a fair die is $\log_2(6) = 2.58$ bits
 :::
 :::::
 
@@ -256,7 +170,7 @@ Many ways to think about this quantity:
 
 . . .
 
--   Entropy of characters from the English alphabet selected uniformly at random is $\log(26) = 4.7$ bits
+-   Entropy of characters from the English alphabet selected uniformly at random is $\log_2(26) = 4.7$ bits
 
 ## Kullback-Leibler Divergence
 
@@ -280,18 +194,20 @@ Approximating an unfair coin with a fair coin.
 
 -   $q(z = 1) = q(z = 0) = 0.5$
 
-## KL Divergence Example Computation II
+## KL Divergence Example Computation II {.small}
 
 \begin{align*}
 D_\text{KL}(q(z) ~||~ p(z)) &= \sum_z q(z) \log \left(\frac{q(z)}{p(z)}\right) \\
 &= q(0) \log \left(\frac{q(0)}{p(0)}\right) +  q(1) \log \left(\frac{q(1)}{p(1)}\right) \\
 &= 0.5 \log \left(\frac{0.5}{0.3}\right) +  0.5 \log \left(\frac{0.5}{0.7}\right) \\
-&= 0.872
+&= 0.0872 \text{ nats}
 \end{align*}
+
+(Using the natural log, so the units are nats. With $\log_2$ this is $0.126$ bits.)
 
 ## KL Divergence is not Symmetric!
 
-Approximating a fair coin with an unfair coin.
+Same two coins, but swapping the arguments: $D_\text{KL}(p ~||~ q)$ instead of $D_\text{KL}(q ~||~ p)$.
 
 -   $p(z = 1) = 0.7$ and $p(z = 0) = 0.3$
 
@@ -305,8 +221,8 @@ Approximating a fair coin with an unfair coin.
 D_\text{KL}(p(z) ~||~ q(z)) &= \sum_z p(z) \log \left(\frac{p(z)}{q(z)}\right) \\
 &= p(0) \log \left(\frac{p(0)}{q(0)}\right) +  p(1) \log \left(\frac{p(1)}{q(1)}\right) \\
 &= 0.3 \log \left(\frac{0.3}{0.5}\right) +  0.7 \log \left(\frac{0.7}{0.5}\right) \\
-&= 0.823 \\
-&\neq D_\text{KL}(q(z) ~||~ p(z))
+&= 0.0823 \text{ nats} \\
+&\neq D_\text{KL}(q(z) ~||~ p(z)) = 0.0872 \text{ nats}
 \end{align*}
 
 ## Minimizing KL Divergence
@@ -317,13 +233,13 @@ D_\text{KL}(p(z) ~||~ q(z)) &= \sum_z p(z) \log \left(\frac{p(z)}{q(z)}\right) \
 
 The KL divergence is a measure of the difference between probability distributions.
 
-KL divergence is an asymmetric, nonnegative measure, not a norm. It doesn't obey the triangle inequality.
+KL divergence is asymmetric and does not obey the triangle inequality, so it is not a metric (distance).
 
-KL divergence is always positive. Hint: you can show this using the inequality $\ln(x) \leq x - 1$ for $x > 0$.
+KL divergence is always non-negative, and it is zero if and only if $q = p$. Hint: you can show this using the inequality $\ln(x) \leq x - 1$ for $x > 0$.
 
 ## KL Divergence: Continuous Example
 
-Suppose we have two Gaussian distributions $p(x) \sim N\left(\mu_1, \sigma_1^2\right)$ and $q(x) \sim N\left(\mu_2, \sigma_2^2\right)$.
+Suppose we have two Gaussian distributions $p = \mathcal{N}\left(\mu_1, \sigma_1^2\right)$ and $q = \mathcal{N}\left(\mu_2, \sigma_2^2\right)$ over a scalar $z$.
 
 What is the KL divergence $D_\text{KL}(p(z) ~||~ q(z))$?
 
@@ -333,7 +249,7 @@ $$p\left(z; \mu_1, \sigma_1^2\right) = \frac{1}{\sqrt{2 \pi \sigma_1^2}} e^{-\fr
 
 $$\log \left(p\left(z; \mu_1, \sigma_1^2\right)\right) = - \log \sqrt{2 \pi \sigma_1^2} - \frac{(z - \mu_1)^2}{2\sigma_1^2}$$
 
-## KL Divergence: Entropy and Cross-Entropy
+## KL Divergence: Entropy and Cross-Entropy {.smaller}
 
 We can split the KL divergence into two terms, which we can compute separately:
 
@@ -341,10 +257,14 @@ We can split the KL divergence into two terms, which we can compute separately:
 D_\text{KL}(p(z) ~||~ q(z)) &= \int p(z) \log \frac{p(z)}{q(z)} dz \\
     &= \int p(z) (\log p(z) - \log q(z)) dz \\
     &= \int p(z) \log p(z) dz - \int p(z) \log q(z) dz \\
-    &= -\text{entropy} - \text{cross-entropy}
+    &= -H(p) + H(p, q)
 \end{align*}
 
-## KL Divergence: Continuous Example, Entropy Computation
+where $H(p) = -\int p \log p$ is the entropy of $p$ and $H(p, q) = -\int p \log q$ is the cross-entropy. So KL = cross-entropy $-$ entropy.
+
+## KL Divergence: Continuous Example, Entropy Computation {.small}
+
+We first compute $\int p \log p = -H(p)$:
 
 \begin{align*}
 \int p(z) \log\left(p(z)\right)\, dz \\
@@ -363,7 +283,9 @@ D_\text{KL}(p(z) ~||~ q(z)) &= \int p(z) \log \frac{p(z)}{q(z)} dz \\
 
 Since $\displaystyle \int p(z)\, dz = 1$ and $\displaystyle\int p(z) (z - \mu_1)^2\, dz = \sigma_1^2$
 
-## KL Divergence: Continuous Example, Cross-Entropy Computation
+## KL Divergence: Continuous Example, Cross-Entropy Computation {.small}
+
+Next we compute $\int p \log q = -H(p, q)$:
 
 \begin{align*}
 \int p(z) \log\left(q(z)\right)\, dz \\
@@ -375,6 +297,28 @@ Since $\displaystyle \int p(z)\, dz = 1$ and $\displaystyle\int p(z) (z - \mu_1)
 ## KL Divergence: Continuous Example, Cross-Entropy Computation II
 
 $$\ldots = - \frac{1}{2}\log (2 \pi \sigma_2^2) - \frac{\sigma_1^2 + (\mu_1-\mu_2)^2}{2\sigma_2^2}$$
+
+since $\int p(z)(z - \mu_2)^2\, dz = \text{Var}_p(z) + (\text{E}_p[z] - \mu_2)^2 = \sigma_1^2 + (\mu_1 - \mu_2)^2$.
+
+## KL Divergence Between Two Gaussians {.smaller}
+
+Putting the two pieces together, $D_\text{KL}(p ~||~ q) = \int p \log p - \int p \log q$:
+
+$$D_\text{KL}\left(\mathcal{N}(\mu_1, \sigma_1^2) ~||~ \mathcal{N}(\mu_2, \sigma_2^2)\right) = \log \frac{\sigma_2}{\sigma_1} + \frac{\sigma_1^2 + (\mu_1 - \mu_2)^2}{2\sigma_2^2} - \frac{1}{2}$$
+
+<center>![](imgs/kl_gaussians.png){height="300"}</center>
+
+## KL Divergence to a Standard Normal
+
+The case we will need for VAEs: $q = \mathcal{N}(\mu, \sigma^2)$ and $p = \mathcal{N}(0, 1)$, i.e. $\mu_2 = 0$, $\sigma_2 = 1$:
+
+$$D_\text{KL}\left(\mathcal{N}(\mu, \sigma^2) ~||~ \mathcal{N}(0, 1)\right) = \frac{1}{2}\left(\mu^2 + \sigma^2 - 1 - \log \sigma^2\right)$$
+
+. . .
+
+For a $k$-dimensional Gaussian with diagonal covariance, the dimensions are independent, so the KL is a sum over dimensions:
+
+$$D_\text{KL}\left(\mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2)) ~||~ \mathcal{N}({\bf 0}, {\bf I})\right) = \frac{1}{2}\sum_{j=1}^{k}\left(\mu_j^2 + \sigma_j^2 - 1 - \log \sigma_j^2\right)$$
 
 ## Back to Autoencoders: Summary so far
 
@@ -412,7 +356,7 @@ But how do we train a VAE?
 
 We want to maximize the likelihood of our data:
 
-$$\displaystyle \log(p(x)) = \log\left(\int p(x|z)p(x)\, dz\right)$$
+$$\displaystyle \log(p(x)) = \log\left(\int p(x|z)p(z)\, dz\right)$$
 
 And we want to make sure that the distributions $q(z|x)$ and $p(z|x)$ are close:
 
@@ -448,6 +392,18 @@ We'll define the **evidence lower-bound**: $$\text{ELBO}_q({\bf x}) = \text{E}_q
 
 So we have $$\log(p({\bf x})) - D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x})) = \text{ELBO}_q({\bf x})$$
 
+. . .
+
+Since $D_\text{KL} \geq 0$, we get $\text{ELBO}_q({\bf x}) \leq \log p({\bf x})$: the ELBO is a **lower bound** on the log-evidence. The bound is tight (equality) when $q({\bf z}|{\bf x}) = p({\bf z}|{\bf x})$.
+
+## The ELBO Gap {.smaller}
+
+$\log p({\bf x}) = \text{ELBO}_q({\bf x}) + D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x}))$, and $\log p({\bf x})$ does not depend on $q$. So maximizing the ELBO over $q$ is the same as minimizing the KL gap.
+
+<center>![](imgs/elbo_gap.png){height="320"}</center>
+
+A 1-D toy model whose posterior can be computed on a grid. The better $q$ matches the posterior, the smaller the gap; even the best Gaussian leaves a gap here, because the posterior is bimodal.
+
 ## Optimizing the ELBO
 
 The ELBO gives us a way to estimate the gradients of $\log(p({\bf x})) - D_\text{KL}(q({\bf z}|{\bf x}) ~||~ p({\bf z} | {\bf x}))$
@@ -476,7 +432,7 @@ We can **estimate** $\mathcal{L}(\phi)$ by sampling $z_i \sim p(z)$ and computin
 
 $$\mathcal{L}(\phi) = \text{E}_{z \sim p(z)}(f_\phi(z)) = \int_z p(z)f_\phi(z)\, dz \approx \frac{1}{N} \sum_{i=1}^N f_\phi(z_i)$$
 
-## Monte Carlo Gradient Estimation
+## Monte Carlo Gradient Estimation {.smaller}
 
 Likewise, if we want to estimate $\nabla_\phi \mathcal{L}$, we can sample $z_i \sim p(z)$ and compute
 
@@ -484,24 +440,62 @@ Likewise, if we want to estimate $\nabla_\phi \mathcal{L}$, we can sample $z_i \
 \nabla_\phi \mathcal{L} &= \nabla_\phi \text{E}_{z \sim p(z)}(f_\phi(z)) \\
                         &= \nabla_\phi \int_z p(z)f_\phi(z)\, dz \\
                         &\approx \nabla_\phi  \frac{1}{N} \sum_{i=1}^N f_\phi(z_i) \\
-                        &= \frac{1}{N} \sum_{i=1}^N \nabla_\phi  f_\phi(z_i) \\
+                        &= \frac{1}{N} \sum_{i=1}^N \nabla_\phi  f_\phi(z_i)
 \end{align*}
 
-## The Reparamaterization Trick
+. . .
 
-$\text{ELBO}_{\theta,\phi}(\textbf{x}) = \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{z}, \textbf{x})) - \log(q_{\phi}(\textbf{z}|\textbf{x})))$
+**Key assumption:** we could move $\nabla_\phi$ inside the integral because the sampling distribution $p(z)$ does **not** depend on $\phi$.
 
-Problem: typical Monte-Carlo gradient estimator with samples $\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})$ has very high variance.
+## Problem: the ELBO Samples from $q_\phi$ {.smaller}
 
-Reparameterization trick: instead of sampling $\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})$ express $\textbf{z}=g_{\phi}(\epsilon, \textbf{x})$ where $g$ is deterministic and only $\epsilon$ is stochastic.
+$$\text{ELBO}_{\theta,\phi}(\textbf{x}) = \text{E}_{\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})}\left(\log(p_{\theta}(\textbf{z}, \textbf{x})) - \log(q_{\phi}(\textbf{z}|\textbf{x}))\right)$$
 
-## The Reparamaterization Trick II
+Now the distribution we sample from depends on $\phi$, so $\nabla_\phi \text{E}_{q_\phi}(f(\textbf{z})) \neq \text{E}_{q_\phi}(\nabla_\phi f(\textbf{z}))$: changing $\phi$ changes *which* $\textbf{z}$'s we get.
 
-In practise, the reparameterization trick is what makes the VAE encoder deterministic. When running a VAE forward pass:
+. . .
 
-1.  We get the means and standard deviations from the VAE
-2.  We sample from $\mathcal{N}({\bf 0}, {\bf I})$
-3.  We use the samples from step 2 to get a sample from $q(z)$ obtained from step 1
+One fix is the **score-function** (REINFORCE) estimator, which uses $\nabla_\phi q_\phi = q_\phi \nabla_\phi \log q_\phi$:
+
+$$\nabla_\phi \text{E}_{q_\phi}(f(\textbf{z})) = \text{E}_{q_\phi}\left(f(\textbf{z})\, \nabla_\phi \log q_\phi(\textbf{z}|\textbf{x})\right)$$
+
+It is unbiased, but its variance is typically very high: it only uses the value of $f$, not its gradient.
+
+## The Reparameterization Trick
+
+Instead of sampling $\textbf{z} \sim q_{\phi}(\textbf{z}|\textbf{x})$ directly, express $\textbf{z}=g_{\phi}(\epsilon, \textbf{x})$, where $g_\phi$ is deterministic and only $\epsilon$ is random, with a distribution that does not depend on $\phi$.
+
+. . .
+
+For our diagonal Gaussian:
+
+$$\textbf{z} = \boldsymbol{\mu}_\phi(\textbf{x}) + \boldsymbol{\sigma}_\phi(\textbf{x}) \odot \epsilon, \qquad \epsilon \sim \mathcal{N}({\bf 0}, {\bf I})$$
+
+. . .
+
+Now we are back in the easy case from the Monte Carlo slide:
+
+$$\nabla_\phi \text{E}_{q_\phi}(f(\textbf{z})) = \text{E}_{\epsilon \sim \mathcal{N}({\bf 0}, {\bf I})}\left(\nabla_\phi f(\boldsymbol{\mu}_\phi(\textbf{x}) + \boldsymbol{\sigma}_\phi(\textbf{x}) \odot \epsilon)\right)$$
+
+## Lower-Variance Gradients {.smaller}
+
+<center>![](imgs/grad_variance.png){height="360"}</center>
+
+Single-sample estimates of $\frac{d}{d\mu}\text{E}_{z \sim \mathcal{N}(\mu, \sigma^2)}(z^2)$, whose true value is $2\mu$. Both estimators are unbiased, but the reparameterized one is far more concentrated.
+
+## The Reparameterization Trick II
+
+The randomness is now an *input* $\epsilon$, so we can backpropagate through $\boldsymbol{\mu}$ and $\boldsymbol{\sigma}$ to the encoder weights. The sample $\textbf{z}$ is still random. When running a VAE forward pass:
+
+1.  We get the means and standard deviations from the encoder
+2.  We sample $\epsilon$ from $\mathcal{N}({\bf 0}, {\bf I})$
+3.  We compute the sample $\textbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \epsilon$ from $q_\phi(\textbf{z}|\textbf{x})$
+
+## VAE Forward Pass
+
+<center>![](imgs/vae_forward_pass.png){height="360"}</center>
+
+Gradients of both loss terms flow back through $\boldsymbol{\mu}$ and $\boldsymbol{\sigma}$ to the encoder; nothing needs to flow into $\epsilon$.
 
 ## VAE: Summary so far
 
@@ -535,12 +529,12 @@ $$\log p({\bf z},{\bf x}) - \log q({\bf z}|{\bf x})$$
 
 We need to do some more math to write this quantity in a form that is easier to estimate.
 
-## VAE: a Simpler Form
+## VAE: a Simpler Form {.small}
 
 $$\begin{aligned}
     \text{ELBO}_{\theta,\phi}(\textbf{x}) &= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{z}, \textbf{x})) - \log(q_{\phi}(\textbf{z}|\textbf{x}))) \\
     &= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z})) + \log(p_{\theta}(\textbf{z})) - \log(q_{\phi}(\textbf{z}|\textbf{x}))) \\
-    &= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{z})) + \log(q_{\phi}(\textbf{z}|\textbf{x}))) \\
+    &= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - \text{E}_{q_{\phi}}(\log(q_{\phi}(\textbf{z}|\textbf{x})) - \log(p_{\theta}(\textbf{z}))) \\
     &= \text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - D_\text{KL}(q_{\phi}(\textbf{z}|\textbf{x}) ~||~ p_{\theta}(\textbf{z})) \\
     &= \text{decoding quality} - \text{encoding regularization}
 \end{aligned}$$
@@ -559,11 +553,25 @@ $$\text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z})))$$
 
 ## Computing Decoding Quality II
 
-If we make the assumption that $p_{\theta}(\textbf{x} | \textbf{z})$ is a normal distribution centered around some pixel intensity, then optimizing $p_{\theta}(\textbf{x} | \textbf{z})$ is equivalent to optimizing the *square loss*!
+If we make the assumption that $p_{\theta}(\textbf{x} | \textbf{z}) = \mathcal{N}(\textbf{x}; f_\theta(\textbf{z}), \sigma^2 \textbf{I})$ is a normal distribution centered at the decoder output $f_\theta(\textbf{z})$ with a fixed variance $\sigma^2$, then
 
-That is, $p_{\theta}(\textbf{x} | \textbf{z})$ tells us how intense a pixel could be, but that pixel could be a bit darker/lighter, following a normal distribution.
+$$\log p_{\theta}(\textbf{x} | \textbf{z}) = -\frac{1}{2\sigma^2}\|\textbf{x} - f_\theta(\textbf{z})\|^2 + \text{const}$$
 
-**Bonus: A traditional autoencoder is optimizing this same quantity!**
+so maximizing it is equivalent to minimizing the *square loss*!
+
+That is, $p_{\theta}(\textbf{x} | \textbf{z})$ tells us how intense a pixel could be, but that pixel could be a bit darker/lighter, following a normal distribution. The variance $\sigma^2$ sets how much the reconstruction term weighs against the KL term.
+
+## Computing Decoding Quality III
+
+For binary images such as binarized MNIST, a **Bernoulli** decoder is the usual choice: $f_\theta(\textbf{z}) \in (0, 1)^D$ gives the probability of each pixel being on, and
+
+$$\log p_{\theta}(\textbf{x} | \textbf{z}) = \sum_{i=1}^D x_i \log f_{\theta,i}(\textbf{z}) + (1 - x_i) \log (1 - f_{\theta,i}(\textbf{z}))$$
+
+which is the negative of the *binary cross-entropy* loss.
+
+. . .
+
+**Bonus:** a traditional autoencoder optimizes this same reconstruction term, but with a deterministic encoder (a single $\textbf{z}$ per $\textbf{x}$ instead of a distribution) and no KL term.
 
 ## Computing Encoding Quality
 
@@ -578,13 +586,17 @@ $$D_\text{KL}(q_{\phi}(\textbf{z}|\textbf{x})~||~p_{\theta}(\textbf{z}))$$
 -   $p_{\theta}(\textbf{z})$ is the **prior distribution on** ${\bf z}$
     -   distribution of $z$ when we don't know anything about ${\bf x}$ or any other quantity
 
-## Computing Encoding Quality II
+## Computing Encoding Quality II {.small}
 
-Since ${\bf z}$ is a *latent* variable, not actually observed in the real word, we can choose $p_{\theta}(\textbf{z})$
+Since ${\bf z}$ is a *latent* variable, not actually observed in the real world, we can choose $p_{\theta}(\textbf{z})$
 
--   we choose $p_\theta (z) = \mathcal{N}({\bf 0}, {\bf I})$
+-   we choose $p_\theta (\textbf{z}) = \mathcal{N}({\bf 0}, {\bf I})$
 
-...and we know how to compute the KL divergence of two Gaussian distributions!
+...and we know how to compute the KL divergence of two Gaussian distributions! With $q_\phi(\textbf{z}|\textbf{x}) = \mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2))$:
+
+$$D_\text{KL}(q_{\phi}(\textbf{z}|\textbf{x})~||~p_{\theta}(\textbf{z})) = \frac{1}{2}\sum_{j=1}^{k}\left(\mu_j^2 + \sigma_j^2 - 1 - \log \sigma_j^2\right)$$
+
+No sampling is needed for this term: it is computed in closed form from the encoder outputs.
 
 ## Interpretation
 
@@ -592,9 +604,26 @@ The VAE objective
 
 $$\text{E}_{q_{\phi}}(\log(p_{\theta}(\textbf{x} | \textbf{z}))) - D_\text{KL}(q_{\phi}(\textbf{z}|\textbf{x}) ~||~ p_{\theta}(\textbf{z}))$$
 
-has an extra regularization term that the traditional autoencoder does not.
+has an extra regularization term that the traditional autoencoder does not. Each dimension contributes $\frac{1}{2}(\mu_j^2 + \sigma_j^2 - 1 - \log \sigma_j^2)$, which pushes
 
-This extra regularization term pushes the values of ${\bf z}$ to be closer to $0$.
+-   the means $\mu_j$ towards $0$, and
+-   the standard deviations $\sigma_j$ towards $1$, so the encoder cannot collapse $q$ to a point estimate ($\sigma \to 0$ costs $-\log \sigma^2 \to \infty$)
+
+## Interpretation II {.smaller}
+
+::::: columns
+::: {.column width="55%"}
+<center>![](imgs/kl_prior_landscape.png){height="400"}</center>
+:::
+
+::: {.column width="45%"}
+The KL term per latent dimension, as a function of the encoder outputs $\mu$ and $\sigma$. Its minimum is at the prior: $\mu = 0$, $\sigma = 1$.
+
+The reconstruction term pulls the other way: each ${\bf x}$ needs a code distinctive enough to reconstruct it.
+
+The balance gives a smooth latent space that fills the prior, so samples ${\bf z} \sim \mathcal{N}({\bf 0}, {\bf I})$ decode to realistic images.
+:::
+:::::
 
 ## MNIST results
 
@@ -614,7 +643,14 @@ This extra regularization term pushes the values of ${\bf z}$ to be closer to $0
 
 ## Variational Inference
 
-Variational inference is used in other areas... (TODO)
+The ELBO is not specific to VAEs. **Variational inference** (VI) is a general recipe for any latent-variable model whose posterior $p(\textbf{z}|\textbf{x})$ is intractable:
+
+-   pick a simple family of distributions $q(\textbf{z})$
+-   find the member of the family that maximizes the ELBO, i.e. minimizes $D_\text{KL}(q(\textbf{z}) ~||~ p(\textbf{z}|\textbf{x}))$
+
+. . .
+
+Classical VI fits a separate $q$ for each dataset (or each data point). A VAE instead **amortizes** inference: one encoder network outputs $q_\phi(\textbf{z}|\textbf{x})$ for any ${\bf x}$, including new ones.
 
 ## An example: Data from Mixture of Gaussians
 
@@ -640,21 +676,17 @@ Variational inference is used in other areas... (TODO)
 :::
 
 ::: {.column width="60%"}
--   Each $c_i$ has K options, and we have $n$ data points, so $O(K^n)$ to evaluate $\displaystyle p(x_{1:n}) = \int p(\boldsymbol{\mu}, c_{1:n}, x_{1:n})\, d\boldsymbol{\mu}dc_{1:n}$
+-   Each $c_i$ has K options, and we have $n$ data points, so the sum below has $K^n$ terms: $\displaystyle p(x_{1:n}) = \int \sum_{c_{1:n}} p(\boldsymbol{\mu}, c_{1:n}, x_{1:n})\, d\boldsymbol{\mu}$
 :::
 :::::
 
 ## An example: Data from Mixture of Gaussians III
 
--   Each $c_i$ has K options, and we have $n$ data points, so $O(K^n)$ to evaluate $\displaystyle p(x_{1:n}) = \int p(\boldsymbol{\mu}, c_{1:n}, x_{1:n})\, d\boldsymbol{\mu}dc_{1:n}$
-
-. . .
-
 -   Takeaway message: can't use direct estimation of the evidence $p(x_{1:n})$
 
 . . .
 
--   In this particular example we can use EM, but in general it assumes that you know $p(\textbf{z}|\textbf{x})$
+-   In this particular example we could use EM, but EM's E-step needs the posterior $p(\textbf{z}|\textbf{x})$ in closed form, which we do not have in general
 
 ## Evidence Lower Bound (ELBO)
 
@@ -676,7 +708,7 @@ $$\log(p(\textbf{x})) = D_\text{KL}(q(\textbf{z}) ~||~ p(\textbf{z} | \textbf{x}
 
 Variational Inference $\rightarrow$ find $q(\textbf{z})$ that maximizes $\text{ELBO}_q$
 
-## Mean-Field Approximation
+## Mean-Field Approximation {.small}
 
 -   Simplification for posterior approximator $q(\textbf{z})$:
 
@@ -694,13 +726,19 @@ Variational Inference $\rightarrow$ find $q(\textbf{z})$ that maximizes $\text{E
 
 . . .
 
--   WHY? It makes the optimization easier (analytical gradients)
+-   WHY? It makes the optimization easier: for many models, each $q_j$ has a closed-form coordinate update
 
-## Mean-Field Approximation II
+. . .
+
+-   The VAE's diagonal Gaussian $q_\phi(\textbf{z}|\textbf{x}) = \prod_j \mathcal{N}(z_j; \mu_j, \sigma_j^2)$ is itself a mean-field approximation
+
+## Mean-Field Approximation II {.smaller}
 
 -   WHY NOT? It fails to model correlations among latent variables, and underestimates variance
 
-<center>![](imgs/mf_variance.png)</center>
+<center>![](imgs/mf_variance.png){height="300"}</center>
+
+-   The variance underestimation is the "exclusive" behaviour of minimizing $D_\text{KL}(q ~||~ p)$ that we saw earlier: $q$ is penalized heavily wherever it puts mass that $p$ does not
 
 ## Optimization algorithms
 
@@ -712,7 +750,7 @@ Variational Inference $\rightarrow$ find $q(\textbf{z})$ that maximizes $\text{E
 
 ## Optimization algorithms II
 
--   Also susceptible to local minima
+-   Also susceptible to local optima (the ELBO is not concave), so the result depends on the initialization
 
 <center>![](imgs/cavi.png){height="450"}</center>
 
@@ -727,3 +765,244 @@ Variational Inference $\rightarrow$ find $q(\textbf{z})$ that maximizes $\text{E
 . . .
 
 -   Evaluates ELBO on single data points, or minibatches
+
+# Summary
+
+## Summary
+
+-   Latent-variable models make the evidence $p(\textbf{x})$ and the posterior $p(\textbf{z}|\textbf{x})$ intractable
+
+. . .
+
+-   Variational inference approximates the posterior with a simple $q$ by maximizing the **ELBO**, a lower bound on $\log p(\textbf{x})$ whose gap is $D_\text{KL}(q ~||~ p(\textbf{z}|\textbf{x}))$
+
+. . .
+
+-   Mean-field $q$'s are easy to optimize but ignore correlations and underestimate variance
+
+## Summary II
+
+-   A **VAE** trains an encoder $q_\phi(\textbf{z}|\textbf{x})$ and a decoder $p_\theta(\textbf{x}|\textbf{z})$ jointly by maximizing
+
+$$\text{ELBO} = \underbrace{\text{E}_{q_\phi}(\log p_\theta(\textbf{x}|\textbf{z}))}_{\text{reconstruction}} - \underbrace{D_\text{KL}(q_\phi(\textbf{z}|\textbf{x}) ~||~ \mathcal{N}({\bf 0}, {\bf I}))}_{\text{closed form}}$$
+
+. . .
+
+-   The **reparameterization trick** $\textbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \epsilon$ gives low-variance gradients through the sampling step
+
+# Diffusion Models
+
+## Diffusion Models: the Idea {.small}
+
+-   Gradually destroy the data by adding a little Gaussian noise at each of $T$ steps, until only noise is left
+-   Learn a network that undoes **one small step** of noise at a time. To generate, start from pure noise and denoise $T$ times
+
+<center>![](imgs/diffusion_forward_image.png){height="250"}</center>
+
+[[Sohl-Dickstein et al., 2015](https://arxiv.org/abs/1503.03585); Ho, Jain and Abbeel, 2020: [Denoising Diffusion Probabilistic Models (DDPM)](https://arxiv.org/abs/2006.11239)]{style="font-size: 0.7em"}
+
+## Why Diffusion? {.smaller}
+
+::::: columns
+::: {.column width="50%"}
+<center>![](imgs/ddpm_samples.png)</center>
+:::
+
+::: {.column width="50%"}
+-   State of the art for images, video and audio (Stable Diffusion, DALL-E, Imagen), and for robot policies ([diffusion policy](https://diffusion-policy.cs.columbia.edu/))
+-   Compared with GANs: no adversarial training, so training is stable with a simple MSE loss, and samples cover the data distribution well
+-   Compared with standard VAEs: much sharper samples
+-   The cost: sampling needs hundreds of network evaluations
+:::
+:::::
+
+## The Forward (Noising) Process {.small}
+
+Start from a data point $\textbf{x}_0$. At each step $t = 1, \dots, T$, add a little noise:
+
+$$q(\textbf{x}_t | \textbf{x}_{t-1}) = \mathcal{N}\left(\sqrt{1-\beta_t}\,\textbf{x}_{t-1},\ \beta_t \textbf{I}\right)$$
+
+with a small, increasing noise schedule $\beta_1 < \dots < \beta_T$ (e.g. from $10^{-4}$ to $0.02$, with $T = 1000$). Shrinking by $\sqrt{1-\beta_t}$ keeps the variance from growing.
+
+<center>![](imgs/diffusion_chain.png){height="240"}</center>
+
+## Jumping to Any Step {.smaller}
+
+Let $\alpha_t = 1 - \beta_t$ and $\bar\alpha_t = \prod_{s=1}^t \alpha_s$. Taking two steps at once, with independent $\epsilon_{t-1}, \epsilon_{t-2} \sim \mathcal{N}(\textbf{0}, \textbf{I})$:
+
+$$\begin{aligned}
+\textbf{x}_t &= \sqrt{\alpha_t}\,\textbf{x}_{t-1} + \sqrt{1-\alpha_t}\,\epsilon_{t-1} \\
+&= \sqrt{\alpha_t \alpha_{t-1}}\,\textbf{x}_{t-2} + \underbrace{\sqrt{\alpha_t(1-\alpha_{t-1})}\,\epsilon_{t-2} + \sqrt{1-\alpha_t}\,\epsilon_{t-1}}_{\text{Gaussian with variance } 1 - \alpha_t\alpha_{t-1}}
+\end{aligned}$$
+
+. . .
+
+Repeating this all the way down to $\textbf{x}_0$:
+
+$$q(\textbf{x}_t|\textbf{x}_0) = \mathcal{N}\left(\sqrt{\bar\alpha_t}\,\textbf{x}_0,\ (1-\bar\alpha_t)\textbf{I}\right), \quad\text{i.e.}\quad \textbf{x}_t = \sqrt{\bar\alpha_t}\,\textbf{x}_0 + \sqrt{1-\bar\alpha_t}\,\epsilon$$
+
+This is the same reparameterization as in the VAE. Since $\bar\alpha_T \approx 0$, $\textbf{x}_T \approx \mathcal{N}(\textbf{0}, \textbf{I})$ whatever $\textbf{x}_0$ was.
+
+## Noise Schedules {.small}
+
+<center>![](imgs/diffusion_schedules.png){height="360"}</center>
+
+The linear schedule (Ho et al.) destroys most of the signal by $t \approx 500$. The cosine schedule (Nichol and Dhariwal, 2021) removes it more evenly, so fewer steps are spent on almost pure noise.
+
+## The Reverse (Denoising) Process {.small}
+
+To generate, run the chain backwards, starting from $p(\textbf{x}_T) = \mathcal{N}(\textbf{0}, \textbf{I})$:
+
+$$p_\theta(\textbf{x}_{t-1}|\textbf{x}_t) = \mathcal{N}\left(\boldsymbol{\mu}_\theta(\textbf{x}_t, t),\ \sigma_t^2 \textbf{I}\right), \qquad \sigma_t^2 = \beta_t$$
+
+. . .
+
+-   $\boldsymbol{\mu}_\theta$ is a neural network. $\sigma_t$ is a fixed number, not a network output as in the VAE encoder
+-   The true reverse step $q(\textbf{x}_{t-1}|\textbf{x}_t)$ is intractable, since it depends on the whole data distribution. But when $\beta_t$ is small it is close to Gaussian, so a Gaussian $p_\theta$ can match it
+-   One network is shared across all steps; it takes $t$ as an extra input
+
+## Diffusion as a Deep VAE {.small}
+
+A diffusion model is a latent-variable model with latents $\textbf{x}_1, \dots, \textbf{x}_T$. Compared with the VAE:
+
+-   latent $\textbf{z}$ $\rightarrow$ $\textbf{x}_{1:T}$, each the same size as the data $\textbf{x}_0$
+-   encoder $q_\phi(\textbf{z}|\textbf{x})$ $\rightarrow$ the fixed noising process $q(\textbf{x}_{1:T}|\textbf{x}_0) = \prod_{t=1}^T q(\textbf{x}_t|\textbf{x}_{t-1})$, with no parameters
+-   prior and decoder $p(\textbf{z})\,p_\theta(\textbf{x}|\textbf{z})$ $\rightarrow$ the denoising chain $p_\theta(\textbf{x}_{0:T}) = p(\textbf{x}_T)\prod_{t=1}^T p_\theta(\textbf{x}_{t-1}|\textbf{x}_t)$
+
+. . .
+
+So we train it like a VAE, by maximizing the ELBO:
+
+$$\log p_\theta(\textbf{x}_0) \geq \text{E}_{q}\left(\log p_\theta(\textbf{x}_{0:T}) - \log q(\textbf{x}_{1:T}|\textbf{x}_0)\right) = \text{ELBO}(\textbf{x}_0)$$
+
+## The Diffusion ELBO {.small}
+
+Plugging in both chains:
+
+$$\text{ELBO} = \text{E}_q\left(\log p(\textbf{x}_T) + \sum_{t=1}^T \log \frac{p_\theta(\textbf{x}_{t-1}|\textbf{x}_t)}{q(\textbf{x}_t|\textbf{x}_{t-1})}\right)$$
+
+. . .
+
+Key trick: the forward process is Markov, so also conditioning on $\textbf{x}_0$ changes nothing. Bayes' rule then flips the direction (for $t \geq 2$):
+
+$$q(\textbf{x}_t|\textbf{x}_{t-1}) = q(\textbf{x}_t|\textbf{x}_{t-1}, \textbf{x}_0) = \frac{q(\textbf{x}_{t-1}|\textbf{x}_t, \textbf{x}_0)\, q(\textbf{x}_t|\textbf{x}_0)}{q(\textbf{x}_{t-1}|\textbf{x}_0)}$$
+
+. . .
+
+In the sum over $t$, the ratios $\frac{q(\textbf{x}_t|\textbf{x}_0)}{q(\textbf{x}_{t-1}|\textbf{x}_0)}$ telescope, leaving only $\frac{q(\textbf{x}_T|\textbf{x}_0)}{q(\textbf{x}_1|\textbf{x}_0)}$.
+
+## The Diffusion ELBO II {.smaller}
+
+Collecting terms, $-\text{ELBO} = L_T + \sum_{t=2}^T L_{t-1} + L_0$, with
+
+$$\begin{aligned}
+L_T &= D_\text{KL}\left(q(\textbf{x}_T|\textbf{x}_0) ~||~ p(\textbf{x}_T)\right) && \text{prior matching (a constant)} \\
+L_{t-1} &= \text{E}_q\left(D_\text{KL}\left(q(\textbf{x}_{t-1}|\textbf{x}_t, \textbf{x}_0) ~||~ p_\theta(\textbf{x}_{t-1}|\textbf{x}_t)\right)\right) && \text{denoising matching} \\
+L_0 &= -\text{E}_q\left(\log p_\theta(\textbf{x}_0|\textbf{x}_1)\right) && \text{reconstruction}
+\end{aligned}$$
+
+. . .
+
+-   Compare with the VAE: reconstruction minus $D_\text{KL}(q_\phi(\textbf{z}|\textbf{x}) ~||~ p(\textbf{z}))$. Here the KL is spread over $T$ small steps
+-   Each $L_{t-1}$ asks the learned reverse step to match the reverse step we *would* take if we knew $\textbf{x}_0$
+
+## A Tractable Posterior {.small}
+
+Unlike $q(\textbf{x}_{t-1}|\textbf{x}_t)$, the reverse step *given* $\textbf{x}_0$ is a Gaussian we can write down. By Bayes' rule and completing the square (DDPM, Eqs. 6-7):
+
+$$\begin{aligned}
+q(\textbf{x}_{t-1}|\textbf{x}_t, \textbf{x}_0) &= \mathcal{N}\left(\tilde{\boldsymbol{\mu}}_t, \tilde\beta_t \textbf{I}\right) \\
+\tilde{\boldsymbol{\mu}}_t &= \frac{\sqrt{\bar\alpha_{t-1}}\,\beta_t}{1-\bar\alpha_t}\textbf{x}_0 + \frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}\textbf{x}_t, \qquad
+\tilde\beta_t = \frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t
+\end{aligned}$$
+
+. . .
+
+Both distributions in $L_{t-1}$ are Gaussian, so the KL has the closed form from earlier. With fixed variances it is just a squared distance between the means:
+
+$$L_{t-1} = \text{E}_q\left(\frac{1}{2\sigma_t^2}\left\|\tilde{\boldsymbol{\mu}}_t(\textbf{x}_t, \textbf{x}_0) - \boldsymbol{\mu}_\theta(\textbf{x}_t, t)\right\|^2\right) + \text{const}$$
+
+## Predicting the Noise {.smaller}
+
+Substitute $\textbf{x}_0 = \frac{1}{\sqrt{\bar\alpha_t}}\left(\textbf{x}_t - \sqrt{1-\bar\alpha_t}\,\epsilon\right)$ into $\tilde{\boldsymbol{\mu}}_t$:
+
+$$\tilde{\boldsymbol{\mu}}_t = \frac{1}{\sqrt{\alpha_t}}\left(\textbf{x}_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\epsilon\right)$$
+
+. . .
+
+$\textbf{x}_t$ is an input, so the only unknown is the noise $\epsilon$. Give $\boldsymbol{\mu}_\theta$ the same form, with a network $\epsilon_\theta(\textbf{x}_t, t)$ in place of $\epsilon$. This turns $L_{t-1}$ into a weighted MSE on the noise:
+
+$$L_{t-1} = \text{E}\left(\frac{\beta_t^2}{2\sigma_t^2\alpha_t(1-\bar\alpha_t)}\left\|\epsilon - \epsilon_\theta(\textbf{x}_t, t)\right\|^2\right) + \text{const}$$
+
+. . .
+
+Ho et al. drop the weight, which gives better samples in practice:
+
+$$L_\text{simple} = \text{E}_{t, \textbf{x}_0, \epsilon}\left(\left\|\epsilon - \epsilon_\theta\left(\sqrt{\bar\alpha_t}\,\textbf{x}_0 + \sqrt{1-\bar\alpha_t}\,\epsilon,\ t\right)\right\|^2\right)$$
+
+## Training and Sampling {.small}
+
+::::: columns
+::: {.column width="42%"}
+**Training** (repeat until converged)
+
+1.  Pick a training example $\textbf{x}_0$
+2.  $t \sim \text{Uniform}\{1, \dots, T\}$
+3.  $\epsilon \sim \mathcal{N}(\textbf{0}, \textbf{I})$
+4.  $\textbf{x}_t = \sqrt{\bar\alpha_t}\,\textbf{x}_0 + \sqrt{1-\bar\alpha_t}\,\epsilon$
+5.  Take a gradient step on $\left\|\epsilon - \epsilon_\theta(\textbf{x}_t, t)\right\|^2$
+:::
+
+::: {.column width="58%"}
+**Sampling**
+
+1.  $\textbf{x}_T \sim \mathcal{N}(\textbf{0}, \textbf{I})$
+2.  For $t = T, \dots, 1$:
+    -   $\epsilon' \sim \mathcal{N}(\textbf{0}, \textbf{I})$ if $t > 1$, else $\epsilon' = \textbf{0}$
+    -   $\textbf{x}_{t-1} = \frac{1}{\sqrt{\alpha_t}}\left(\textbf{x}_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(\textbf{x}_t, t)\right) + \sigma_t \epsilon'$
+3.  Return $\textbf{x}_0$
+:::
+:::::
+
+Training uses one random step per example and never runs the whole chain. Sampling needs all $T$ network evaluations.
+
+## Watching the Reverse Process {.smaller}
+
+<center>![](imgs/diffusion_reverse_1d.png){height="320"}</center>
+
+-   DDPM sampling on 1-D data from a mixture of two Gaussians, using the exact optimal $\epsilon^*(\textbf{x}_t, t) = \text{E}(\epsilon | \textbf{x}_t)$, which is what $\epsilon_\theta$ is trained to approximate. Early steps choose a mode; late steps refine within it
+-   Caveat: for a *finite* training set, the exact optimum would only reproduce the training points (memorization). Real networks generalize because they cannot fit $\epsilon^*$ perfectly
+
+## Denoising = Following the Score (optional) {.smaller}
+
+The minimizer of the noise MSE is $\epsilon^*(\textbf{x}_t, t) = \text{E}(\epsilon|\textbf{x}_t) = -\sqrt{1-\bar\alpha_t}\, \nabla_{\textbf{x}} \log q(\textbf{x}_t)$, a rescaled **score** (the gradient of the log-density).
+
+<center>![](imgs/diffusion_score_field.png){height="270"}</center>
+
+So each sampling step moves $\textbf{x}_t$ uphill on the log-density of the noised data, plus a little noise, like Langevin dynamics. This links diffusion models to score matching (Song and Ermon, 2019; Song et al., 2021).
+
+## Classifier-Free Guidance (optional) {.smaller}
+
+Train $\epsilon_\theta(\textbf{x}_t, t, c)$ with a condition $c$ (a class or a text prompt), randomly replacing $c$ by "no condition" $\varnothing$ during training. At sampling time, extrapolate away from the unconditional prediction:
+
+$$\tilde\epsilon = (1 + w)\,\epsilon_\theta(\textbf{x}_t, t, c) - w\,\epsilon_\theta(\textbf{x}_t, t, \varnothing)$$
+
+<center>![](imgs/diffusion_guidance.png){height="210"}</center>
+
+Larger $w$ gives samples that are more typical of their class but less diverse (Ho and Salimans, 2022); the figure uses the exact $\epsilon^*$ for three Gaussian classes. Libraries such as Stable Diffusion write this as $\epsilon_\varnothing + s(\epsilon_c - \epsilon_\varnothing)$ with $s = 1 + w$, typically $s \approx 7.5$.
+
+## Diffusion in Practice (optional) {.smaller}
+
+-   **Network:** usually a U-Net: a CNN encoder that downsamples, a decoder that upsamples with transposed convolutions (week 11), and skip connections between matching resolutions. Its output has the same shape as its input, as $\epsilon_\theta$ needs
+-   **Time and text:** $t$ enters through a sinusoidal embedding, like the Transformer positional encoding (week 10); text prompts enter through cross-attention
+-   **Faster sampling:** DDIM (Song, Meng and Ermon, 2021) reuses the same trained network with a deterministic sampler that needs 20-50 steps instead of 1000
+-   **Latent diffusion** (Stable Diffusion; Rombach et al., 2022): first train an autoencoder, then run the diffusion in its small latent space instead of on pixels
+
+## Diffusion Summary {.small}
+
+-   The forward process adds Gaussian noise over $T$ steps. $q(\textbf{x}_t|\textbf{x}_0)$ has a closed form, so any step can be sampled directly
+-   A diffusion model is a deep VAE with a fixed encoder. Its ELBO splits into per-step KL divergences between Gaussians
+-   Writing the reverse mean in terms of the noise turns training into a simple regression on $\left\|\epsilon - \epsilon_\theta(\textbf{x}_t, t)\right\|^2$
+-   Sampling runs $T$ denoising steps from pure noise. The optimal denoiser follows the score of the noised data
+
+Further reading: [Ho et al., 2020 (DDPM)](https://arxiv.org/abs/2006.11239), [Lilian Weng's blog post](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/), [Song et al., 2021 (score-based SDEs)](https://arxiv.org/abs/2011.13456)
